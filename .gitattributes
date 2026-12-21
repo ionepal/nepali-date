@@ -1,0 +1,8 @@
+# ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE).
+# Same bytes on every system: LF line endings everywhere except Windows batch files.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.ico binary
+*.jar binary
