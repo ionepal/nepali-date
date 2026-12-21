@@ -35,6 +35,7 @@ jobs:
   android-picker-emulator:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         api-level: [24, 34]
     steps:

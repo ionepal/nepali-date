@@ -12,7 +12,9 @@ permissions:
 jobs:
   javascript:
     runs-on: ubuntu-latest
-    strategy: { matrix: { node: [18, 20, 22, 24] } }
+    strategy:
+      fail-fast: false
+      matrix: { node: [18, 20, 22, 24] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,6 +38,7 @@ jobs:
   angular-picker:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         workspace: [ci, ci-latest]   # Angular 17 and Angular 20
     steps:
@@ -55,7 +58,9 @@ jobs:
 
   dotnet:
     runs-on: ${{ matrix.os }}
-    strategy: { matrix: { os: [ubuntu-latest, windows-latest] } }
+    strategy:
+      fail-fast: false
+      matrix: { os: [ubuntu-latest, windows-latest] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -187,11 +192,13 @@ jobs:
 
   python:
     runs-on: ubuntu-latest
-    strategy: { matrix: { python: ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13"] } }
+    # Official Python images, so old versions (3.8) keep being tested after runners drop them.
+    container: python:${{ matrix.python }}-slim
+    strategy:
+      fail-fast: false
+      matrix: { python: ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14"] }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "${{ matrix.python }}" }
       - run: python -m unittest discover -s tests -v
         working-directory: python
       - run: pip install build && python -m build
@@ -199,7 +206,9 @@ jobs:
 
   php:
     runs-on: ubuntu-latest
-    strategy: { matrix: { php: ["8.1", "8.2", "8.3", "8.4"] } }
+    strategy:
+      fail-fast: false
+      matrix: { php: ["8.1", "8.2", "8.3", "8.4"] }
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -211,11 +220,13 @@ jobs:
 
   go:
     runs-on: ubuntu-latest
-    strategy: { matrix: { go: ["1.18", "stable"] } }
+    strategy:
+      fail-fast: false
+      matrix: { go: ["1.18", "stable"] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
-        with: { go-version: "${{ matrix.go }}" }
+        with: { go-version: "${{ matrix.go }}", cache: false }   # no dependencies, nothing to cache
       - run: go vet ./... && go test ./... && GOARCH=386 go test ./...
         working-directory: go
 
@@ -255,7 +266,9 @@ jobs:
 
   postgresql:
     runs-on: ubuntu-latest
-    strategy: { matrix: { pg: ["12", "17"] } }
+    strategy:
+      fail-fast: false
+      matrix: { pg: ["12", "17"] }
     services:
       postgres:
         image: postgres:${{ matrix.pg }}
@@ -274,7 +287,9 @@ jobs:
 
   mysql:
     runs-on: ubuntu-latest
-    strategy: { matrix: { mysql: ["8.0", "8.4"] } }
+    strategy:
+      fail-fast: false
+      matrix: { mysql: ["8.0", "8.4"] }
     services:
       mysql:
         image: mysql:${{ matrix.mysql }}
