@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
+<maui:MauiWinUIApplication
+    x:Class="MauiDemo.WinUI.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:maui="using:Microsoft.Maui"
+    xmlns:local="using:MauiDemo.WinUI">
+</maui:MauiWinUIApplication>

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ionepal-nepali-date"
+version = "1.0.0"
+description = "Official Bikram Sambat (Nepali) date library by Jyotis Patro: BS 1000-5001 under the Surya-Dhruva 1.0 calendar standard. Date arithmetic, fiscal year, formatting in English, Nepali and Hindi."
+readme = "README.md"
+requires-python = ">=3.8"
+license = {file = "LICENSE"}
+authors = [{name = "Jyotis Patro (ionepal.com)", email = "info@ionepal.com"}]
+keywords = ["nepali", "bikram sambat", "bs", "nepali date", "nepali calendar", "patro", "date converter", "fiscal year", "nepal"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: Other/Proprietary License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Software Development :: Internationalization",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://ionepal.com/for-banks"
+Source = "https://github.com/ionepal/nepali-date"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ionepal_nepali_date"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/ionepal_nepali_date", "tests", "README.md", "LICENSE", "pyproject.toml"]

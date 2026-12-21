@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
+<resources>
+    <!-- Theme attribute: the default style of every Nepali date picker view in this theme
+         (NepaliCalendarView, NepaliDateInputView and NepaliDatePickerDialog). -->
+    <attr name="nepaliDatePickerStyle" format="reference" />
+
+    <!-- Settings (PICKER-SPEC §3) and theme properties (§4) of the Nepali date picker views. -->
+    <declare-styleable name="NepaliDatePicker">
+        <!-- Language of names, buttons and accessibility labels. Default ne. -->
+        <attr name="npLanguage">
+            <enum name="en" value="0" />
+            <enum name="ne" value="1" />
+            <enum name="hi" value="2" />
+        </attr>
+        <!-- Devanagari digits; when not set: true for ne and hi, false for en. -->
+        <attr name="npDevanagariDigits" format="boolean" />
+        <!-- First column of the grid. Default sunday. -->
+        <attr name="npFirstDayOfWeek">
+            <enum name="sunday" value="0" />
+            <enum name="monday" value="1" />
+            <enum name="tuesday" value="2" />
+            <enum name="wednesday" value="3" />
+            <enum name="thursday" value="4" />
+            <enum name="friday" value="5" />
+            <enum name="saturday" value="6" />
+        </attr>
+        <!-- Days coloured as holidays, e.g. "saturday" or "saturday|sunday". Default saturday. -->
+        <attr name="npWeekendDays">
+            <flag name="sunday" value="0x01" />
+            <flag name="monday" value="0x02" />
+            <flag name="tuesday" value="0x04" />
+            <flag name="wednesday" value="0x08" />
+            <flag name="thursday" value="0x10" />
+            <flag name="friday" value="0x20" />
+            <flag name="saturday" value="0x40" />
+        </attr>
+        <!-- single (default) or range. -->
+        <attr name="npMode">
+            <enum name="single" value="0" />
+            <enum name="range" value="1" />
+        </attr>
+        <!-- Dates as yyyy-MM-dd (BS). -->
+        <attr name="npSelectedDate" format="string" />
+        <attr name="npRangeStart" format="string" />
+        <attr name="npRangeEnd" format="string" />
+        <attr name="npMinDate" format="string" />
+        <attr name="npMaxDate" format="string" />
+        <attr name="npShowAdDates" format="boolean" />
+        <attr name="npShowOtherMonths" format="boolean" />
+        <attr name="npShowTodayButton" format="boolean" />
+        <attr name="npShowClearButton" format="boolean" />
+        <!-- Library format pattern of the input field, default "d MMMM yyyy". -->
+        <attr name="npDisplayFormat" format="string" />
+        <!-- Field placeholder; default: the language's placeholder. -->
+        <attr name="npPlaceholder" format="string" />
+        <attr name="npReadOnly" format="boolean" />
+        <!-- NepaliDateInputView: whether dates can be typed (true) or only picked from the dialog (false). -->
+        <attr name="npAllowTyping" format="boolean" />
+
+        <!-- Theme. Colours not set here come from the app theme: colorPrimary, colorOnPrimary, colorSurface,
+             colorOnSurface, colorOnSurfaceVariant, colorError, colorPrimaryContainer, colorOutlineVariant
+             (Material 3), else AppCompat / platform attributes. -->
+        <attr name="npPrimaryColor" format="color" />
+        <attr name="npOnPrimaryColor" format="color" />
+        <attr name="npBackgroundColor" format="color" />
+        <attr name="npSurfaceColor" format="color" />
+        <attr name="npTextColor" format="color" />
+        <attr name="npMutedTextColor" format="color" />
+        <attr name="npWeekendColor" format="color" />
+        <attr name="npDisabledColor" format="color" />
+        <attr name="npRangeColor" format="color" />
+        <attr name="npTodayBorderColor" format="color" />
+        <attr name="npBorderColor" format="color" />
+        <attr name="npBorderRadius" format="dimension" />
+        <attr name="npCellSize" format="dimension" />
+        <!-- A font resource (@font/…) or a family name such as "sans-serif-medium". -->
+        <attr name="npFontFamily" format="string|reference" />
+        <attr name="npFontSize" format="dimension" />
+        <attr name="npElevation" format="dimension" />
+    </declare-styleable>
+</resources>

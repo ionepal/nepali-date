@@ -1,0 +1,12 @@
+@* ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). *@
+@* Static server rendering (no render mode): the pickers render their value but are not interactive. *@
+@page "/static"
+
+<h1>Static rendering</h1>
+<div id="static-picker"><NepaliDatePicker @bind-Value="date" Language="en" Today="today" /></div>
+<div id="static-calendar"><NepaliCalendar @bind-Value="date" Language="ne" Today="today" /></div>
+
+@code {
+    private static readonly NepaliDate? today = NepaliDate.Of(2082, 1, 3);
+    private NepaliDate? date = NepaliDate.Of(2082, 1, 15);
+}

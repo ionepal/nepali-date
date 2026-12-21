@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
+<resources>
+    <string name="app_name">Nepali Date Picker sample</string>
+    <string name="open_range_dialog">Range dialog (Hindi, dark)</string>
+    <string name="open_compose">Compose samples</string>
+    <string name="input_label">Date of birth</string>
+</resources>

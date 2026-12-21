@@ -1,0 +1,26 @@
+{
+  "name": "@ionepal/nepali-date-picker",
+  "version": "1.0.0",
+  "description": "Bikram Sambat (Nepali) date picker Web Component <nepali-date-picker> by Jyotis Patro: inline or field + popup, single date or range, English/Nepali/Hindi, keyboard and screen-reader friendly, themeable, works in forms, React, Vue and plain HTML.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "module": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": { "types": "./src/index.d.ts", "default": "./src/index.mjs" },
+    "./core": { "types": "./src/core.d.ts", "default": "./src/core.mjs" },
+    "./styles": { "types": "./src/styles.d.ts", "default": "./src/styles.mjs" },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": { "*": { "core": ["src/core.d.ts"], "styles": ["src/styles.d.ts"] } },
+  "files": ["src", "LICENSE", "README.md"],
+  "sideEffects": ["./src/index.mjs"],
+  "peerDependencies": { "@ionepal/nepali-date": "^1.0.0" },
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node test/run-chrome.mjs" },
+  "keywords": ["nepali", "bikram sambat", "bs", "nepali date picker", "nepali calendar", "datepicker", "web component", "custom element", "patro", "nepal"],
+  "homepage": "https://ionepal.com/for-banks",
+  "repository": { "type": "git", "url": "git+https://github.com/ionepal/nepali-date.git", "directory": "web-picker" },
+  "author": "Jyotis Patro <info@ionepal.com> (https://ionepal.com)",
+  "license": "SEE LICENSE IN LICENSE"
+}

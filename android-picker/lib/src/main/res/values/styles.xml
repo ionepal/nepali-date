@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
+<resources>
+    <!-- The default picker style. Colours are left out on purpose: they come from the app theme
+         (colorPrimary, colorSurface, …). Set nepaliDatePickerStyle in your theme to a child of this style
+         to change every picker of the app, or style="@style/…" on one view. -->
+    <style name="NepaliDatePicker">
+        <item name="npBorderRadius">16dp</item>
+        <item name="npCellSize">48dp</item>
+        <item name="npFontSize">14sp</item>
+        <item name="npElevation">0dp</item>
+    </style>
+
+    <!-- Built-in light theme with fixed colours (independent of the app theme). -->
+    <style name="NepaliDatePicker.Light">
+        <item name="npPrimaryColor">#FF1A5FB4</item>
+        <item name="npOnPrimaryColor">#FFFFFFFF</item>
+        <item name="npBackgroundColor">#FFFFFFFF</item>
+        <item name="npSurfaceColor">#FFFFFFFF</item>
+        <item name="npTextColor">#FF1F1F1F</item>
+        <item name="npMutedTextColor">#FF757575</item>
+        <item name="npWeekendColor">#FFC62828</item>
+        <item name="npDisabledColor">#611F1F1F</item>
+        <item name="npRangeColor">#FFD6E4F7</item>
+        <item name="npTodayBorderColor">#FF1A5FB4</item>
+        <item name="npBorderColor">#FFDADCE0</item>
+    </style>
+
+    <!-- Dark theme preset. -->
+    <style name="NepaliDatePicker.Dark">
+        <item name="npPrimaryColor">#FF8AB4F8</item>
+        <item name="npOnPrimaryColor">#FF0B1E3A</item>
+        <item name="npBackgroundColor">#FF1E1F22</item>
+        <item name="npSurfaceColor">#FF2A2B2F</item>
+        <item name="npTextColor">#FFE8EAED</item>
+        <item name="npMutedTextColor">#FF9AA0A6</item>
+        <item name="npWeekendColor">#FFF28B82</item>
+        <item name="npDisabledColor">#61E8EAED</item>
+        <item name="npRangeColor">#FF2D3E5C</item>
+        <item name="npTodayBorderColor">#FF8AB4F8</item>
+        <item name="npBorderColor">#FF3C4043</item>
+    </style>
+</resources>

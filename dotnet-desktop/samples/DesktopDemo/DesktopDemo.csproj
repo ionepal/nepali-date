@@ -1,0 +1,22 @@
+<!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- A small WinForms window with several configured Nepali date pickers. -->
+    <OutputType>WinExe</OutputType>
+    <TargetFrameworks>net8.0-windows;net48</TargetFrameworks>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <RollForward>Major</RollForward>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- In your own app: <PackageReference Include="IoNepal.NepaliDate.WinForms" Version="1.0.0" /> -->
+    <ProjectReference Include="..\..\src\IoNepal.NepaliDate.WinForms\IoNepal.NepaliDate.WinForms.csproj" />
+  </ItemGroup>
+
+</Project>

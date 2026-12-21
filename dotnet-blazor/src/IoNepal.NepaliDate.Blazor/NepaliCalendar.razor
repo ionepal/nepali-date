@@ -1,0 +1,165 @@
+@* ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). *@
+@* Inline Bikram Sambat calendar (PICKER-SPEC §1–§5). The logic is the shared PickerCore; this file only draws it. *@
+@namespace IoNepal.NepaliDate.Blazor
+@implements IAsyncDisposable
+
+@if (PopupMode)
+{
+    @RenderCalendar()
+}
+else
+{
+    <div class="@RootClass" style="@RootStyle" @attributes="AdditionalAttributes">
+        @RenderCalendar()
+    </div>
+}
+
+@code {
+    private RenderFragment RenderCalendar() => __builder =>
+    {
+        var s = _options.Strings;
+        bool off = Disabled;
+
+        <div class="np-sr" aria-live="polite">@LiveText()</div>
+        <div class="np-calendar" role="@(PopupMode ? null : "group")" aria-label="@(PopupMode ? null : CalendarLabel)"
+             @ref="_calendarRef" @onkeydown="OnCalendarKeyDown">
+            <div class="np-header">
+                <button type="button" class="np-nav np-prev" disabled="@(off || !_state.CanPrevious)" aria-label="@PrevLabel()"
+                        @onclick="PreviousAsync">@IconPrev</button>
+                @if (_state.View == PickerView.Days)
+                {
+                    var title = _state.Title;
+                    var ad = _options.ShowAdDates ? PickerCore.AdMonthsTitle(_state.Year, _state.Month, _options) : "";
+                    var liveText = ad.Length > 0 ? title + ", " + ad : title;
+                    <button type="button" class="np-title" disabled="@off" aria-live="off" aria-label="@(liveText + ". " + s.ChooseMonth)"
+                            @onclick="TitleAsync">
+                        <span class="np-title-text" id="@TitleId">@title</span>
+                        @if (ad.Length > 0)
+                        {
+                            <span class="np-ad-title">@ad</span>
+                        }
+                    </button>
+                }
+                else if (_state.View == PickerView.Months)
+                {
+                    var title = _state.Title;
+                    <button type="button" class="np-title" disabled="@off" aria-live="off" aria-label="@(title + ". " + s.ChooseYear)"
+                            @onclick="TitleAsync">
+                        <span class="np-title-text" id="@TitleId">@title</span>
+                    </button>
+                }
+                else
+                {
+                    <button type="button" class="np-title" disabled aria-live="off">
+                        <span class="np-title-text" id="@TitleId">@_state.Title</span>
+                    </button>
+                }
+                <button type="button" class="np-nav np-next" disabled="@(off || !_state.CanNext)" aria-label="@NextLabel()"
+                        @onclick="NextAsync">@IconNext</button>
+            </div>
+
+            @if (_state.View == PickerView.Days)
+            {
+                var m = _state.BuildMonth();
+                <div class="np-grid" role="grid" aria-labelledby="@TitleId"
+                     aria-multiselectable="@(_options.RangeMode ? "true" : null)"
+                     aria-readonly="@(ReadOnly ? "true" : null)" aria-disabled="@(off ? "true" : null)"
+                     @onkeydown="OnGridKeyDown">
+                    <div class="np-row np-weekdays" role="row">
+                        @foreach (var w in m.Weekdays)
+                        {
+                            <div class="@(w.Weekend ? "np-weekday np-weekend" : "np-weekday")" role="columnheader" aria-label="@w.Long" title="@w.Long">@w.Short</div>
+                        }
+                    </div>
+                    @for (int r = 0; r < 6; r++)
+                    {
+                        <div class="np-row" role="row">
+                            @for (int c = 0; c < 7; c++)
+                            {
+                                var cell = m.Cells[r * 7 + c];
+                                if (cell.Hidden || cell.Date == null)
+                                {
+                                    <div class="@DayClass(cell, null)" role="gridcell" aria-hidden="true"></div>
+                                    continue;
+                                }
+                                var date = cell.Date.Value;
+                                var dec = Decorate(date);
+                                var attrs = DayAttributes(cell, dec, off);
+                                if (cell.Focused && !off)
+                                {
+                                    <div @attributes="attrs" @ref="_focusDayRef" @onclick="() => ClickDayAsync(date)">@DayContent(cell, dec)</div>
+                                }
+                                else
+                                {
+                                    <div @attributes="attrs" @onclick="() => ClickDayAsync(date)">@DayContent(cell, dec)</div>
+                                }
+                            }
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                var g = _state.BuildGrid();
+                bool months = _state.View == PickerView.Months;
+                bool hasFocus = g.Items.Exists(it => it.Value == _state.GridFocus && !it.Disabled);
+                <div class="@(months ? "np-month-grid" : "np-year-grid")" role="group" aria-label="@(months ? s.ChooseMonth : s.ChooseYear)"
+                     @onkeydown="OnListKeyDown">
+                    @for (int i = 0; i < g.Items.Count; i++)
+                    {
+                        var it = g.Items[i];
+                        int v = it.Value;
+                        bool focused = hasFocus ? v == _state.GridFocus : i == 0;
+                        var cls = (months ? "np-month" : "np-year") + (it.Selected ? " np-selected" : "") + (it.Current ? " np-current" : "");
+                        if (focused)
+                        {
+                            <button type="button" class="@cls" disabled="@(off || it.Disabled)" tabindex="0"
+                                    aria-current="@(it.Current ? "true" : null)" aria-pressed="@(it.Selected ? "true" : "false")"
+                                    data-value="@v" @ref="_gridFocusRef"
+                                    @onclick="() => PickListItemAsync(v)">@it.Label</button>
+                        }
+                        else
+                        {
+                            <button type="button" class="@cls" disabled="@(off || it.Disabled)" tabindex="-1"
+                                    aria-current="@(it.Current ? "true" : null)" aria-pressed="@(it.Selected ? "true" : "false")"
+                                    data-value="@v"
+                                    @onclick="() => PickListItemAsync(v)">@it.Label</button>
+                        }
+                    }
+                </div>
+            }
+
+            @if (ShowTodayButton || ShowClearButton)
+            {
+                <div class="np-footer">
+                    @if (ShowTodayButton)
+                    {
+                        <button type="button" class="np-btn np-today-btn" disabled="@off" @onclick="TodayAsync">@s.Today</button>
+                    }
+                    @if (ShowClearButton)
+                    {
+                        <button type="button" class="np-btn np-clear-btn" disabled="@(off || ReadOnly)" @onclick="ClearAsync">@s.Clear</button>
+                    }
+                    <span class="np-spacer"></span>
+                </div>
+            }
+        </div>
+    };
+
+    private RenderFragment DayContent(DayCell cell, NepaliDayDecoration? dec) => __builder =>
+    {
+        <span class="np-day-num">@cell.Label</span>
+        @if (cell.AdLabel.Length > 0)
+        {
+            <span class="np-day-ad">@cell.AdLabel</span>
+        }
+        @if (dec != null && !string.IsNullOrEmpty(dec.Label))
+        {
+            <span class="np-day-label">@dec.Label</span>
+        }
+        @if (dec != null && !string.IsNullOrWhiteSpace(dec.DotColor))
+        {
+            <span class="np-day-dot" style="@("background: " + dec.DotColor)"></span>
+        }
+    };
+}

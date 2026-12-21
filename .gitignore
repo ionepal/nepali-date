@@ -1,0 +1,15 @@
+node_modules/
+bin/
+obj/
+build/
+dist/
+target/
+.dart_tool/
+.build/
+.gradle/
+__pycache__/
+*.egg-info/
+vendor/
+*.nupkg
+Cargo.lock
+pubspec.lock

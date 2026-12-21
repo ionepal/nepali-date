@@ -1,0 +1,21 @@
+{
+  "name": "@ionepal/ngx-nepali-date-picker",
+  "version": "1.0.0",
+  "description": "Bikram Sambat (Nepali) date picker for Angular 17-20 by Jyotis Patro: standalone <np-date-picker> and <np-date-input> components, ControlValueAccessor (ngModel and reactive forms), single date or range, English/Nepali/Hindi, keyboard and ARIA, themeable with CSS variables.",
+  "peerDependencies": {
+    "@angular/common": ">=17.0.0 <21.0.0",
+    "@angular/core": ">=17.0.0 <21.0.0",
+    "@angular/forms": ">=17.0.0 <21.0.0",
+    "@ionepal/nepali-date": "^1.0.0"
+  },
+  "dependencies": {
+    "@ionepal/nepali-date-picker": "^1.0.0",
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false,
+  "keywords": ["angular", "nepali", "bikram sambat", "nepali date picker", "datepicker", "nepali calendar", "ngx", "patro", "nepal"],
+  "homepage": "https://ionepal.com/for-banks",
+  "repository": { "type": "git", "url": "git+https://github.com/ionepal/nepali-date.git", "directory": "angular-picker" },
+  "author": "Jyotis Patro <info@ionepal.com> (https://ionepal.com)",
+  "license": "SEE LICENSE IN LICENSE"
+}

@@ -1,0 +1,296 @@
+# Builds and tests every ionepal Nepali Date library against the shared conformance vectors.
+# Runs on every push and pull request; a release (release.yml) only publishes after this passes.
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  javascript:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { node: [18, 20, 22, 24] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ matrix.node }}" }
+      - run: npm test
+        working-directory: js
+      - run: npm pack --dry-run
+        working-directory: js
+
+  web-picker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Browser tests of the web component (headless Chrome)
+        run: node test/run-chrome.mjs --chrome "$(which google-chrome)"
+        working-directory: web-picker
+
+  angular-picker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build and test the Angular library
+        run: |
+          node prepare.mjs
+          npm install
+          npx ng build ngx-nepali-date-picker
+          npx ng test ngx-nepali-date-picker --watch=false --browsers=ChromeHeadless
+        working-directory: angular-picker/ci
+        env:
+          CHROME_BIN: /usr/bin/google-chrome
+
+  dotnet:
+    runs-on: ${{ matrix.os }}
+    strategy: { matrix: { os: [ubuntu-latest, windows-latest] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "8.0.x" }
+      - run: dotnet build IoNepal.NepaliDate.sln -c Release
+        working-directory: dotnet
+      - run: dotnet tests/ConformanceTests/bin/Release/net8.0/ConformanceTests.dll
+        working-directory: dotnet
+      - name: Test the netstandard2.1 build
+        run: |
+          dotnet build tests/ConformanceTests -c Release -p:LibTfm=netstandard2.1 -o out-ns21
+          dotnet out-ns21/ConformanceTests.dll
+        working-directory: dotnet
+      - name: Test the netstandard2.0 build
+        run: |
+          dotnet build tests/ConformanceTests -c Release -p:LibTfm=netstandard2.0 -o out-ns20
+          dotnet out-ns20/ConformanceTests.dll
+        working-directory: dotnet
+      - name: Test on .NET Framework 4.8 (the net472 build)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          dotnet build tests/ConformanceTests -c Release -p:TestFx=net48 -o out-net48
+          ./out-net48/ConformanceTests.exe
+        working-directory: dotnet
+      - run: dotnet pack src/IoNepal.NepaliDate -c Release -o ../nupkg
+        working-directory: dotnet
+
+  dotnet-desktop:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet build dotnet-desktop/IoNepal.NepaliDate.Desktop.sln -c Release
+      - name: WinForms + WPF tests on .NET 8
+        run: dotnet run --project dotnet-desktop/tests/PickerTests -c Release -f net8.0-windows --no-build
+      - name: WinForms + WPF tests on .NET Framework 4.8
+        run: dotnet run --project dotnet-desktop/tests/PickerTests -c Release -f net48 --no-build
+      - run: |
+          dotnet pack dotnet-desktop/src/IoNepal.NepaliDate.WinForms -c Release -o artifacts
+          dotnet pack dotnet-desktop/src/IoNepal.NepaliDate.Wpf -c Release -o artifacts
+
+  dotnet-blazor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - run: dotnet build dotnet-blazor/src/IoNepal.NepaliDate.Blazor -c Release
+      - run: dotnet build dotnet-blazor/tests/BlazorPickerTests -c Release
+      - name: Render tests on .NET 8 and .NET 10
+        run: |
+          dotnet run --project dotnet-blazor/tests/BlazorPickerTests -c Release -f net8.0 --no-build
+          dotnet run --project dotnet-blazor/tests/BlazorPickerTests -c Release -f net10.0 --no-build
+      - name: Browser tests (demo app + headless Chrome)
+        run: |
+          dotnet run --project dotnet-blazor/samples/BlazorDemo -c Release --urls http://127.0.0.1:5123 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:5123 >/dev/null && break; sleep 2; done
+          node dotnet-blazor/tests/browser/run-chrome.mjs --url http://127.0.0.1:5123 --profile ./cp --chrome google-chrome --no-sandbox
+      - run: dotnet pack dotnet-blazor/src/IoNepal.NepaliDate.Blazor -c Release -o artifacts
+
+  java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - run: sh run-tests.sh
+        working-directory: java
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.10" }
+      - run: gradle build
+        working-directory: java
+
+  dart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: dart-lang/setup-dart@v1
+      - working-directory: dart
+        run: |
+          dart pub get
+          dart analyze
+          dart run test/conformance_test.dart
+          dart compile js -O2 -o .dart_tool/conformance_web.js test/web/conformance_web.dart
+          node test/web/run_node.cjs
+          dart pub publish --dry-run
+
+  flutter-picker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+        working-directory: flutter-picker
+      - run: dart analyze --no-fatal-warnings lib test   # the ../dart path dependency is a known warning
+        working-directory: flutter-picker
+      - run: flutter test
+        working-directory: flutter-picker
+      - name: Build the example for web
+        run: |
+          flutter pub get
+          flutter build web
+        working-directory: flutter-picker/example
+
+  swift:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift build
+      - run: swift test
+      - name: Build for iOS
+        run: xcodebuild -scheme IoNepalNepaliDate -destination 'generic/platform=iOS' build
+      - name: Build the date picker for iOS
+        run: xcodebuild -scheme IoNepalNepaliDatePicker -destination 'generic/platform=iOS' build
+      - name: Picker tests on the iOS simulator
+        run: |
+          DEVICE=$(xcrun simctl list devices available | grep -m1 -o 'iPhone [0-9][0-9]*[^(]*' | sed 's/ *$//')
+          xcodebuild test -scheme IoNepalNepaliDate-Package -destination "platform=iOS Simulator,name=$DEVICE" -only-testing:IoNepalNepaliDatePickerTests
+
+  python:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { python: ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13"] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - run: python -m unittest discover -s tests -v
+        working-directory: python
+      - run: pip install build && python -m build
+        working-directory: python
+
+  php:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { php: ["8.1", "8.2", "8.3", "8.4"] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: "${{ matrix.php }}", tools: composer }
+      - run: php tests/conformance.php
+        working-directory: php
+      - run: composer validate --strict
+        working-directory: php
+
+  go:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { go: ["1.18", "stable"] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: "${{ matrix.go }}" }
+      - run: go vet ./... && go test ./... && GOARCH=386 go test ./...
+        working-directory: go
+
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component clippy && rustup toolchain install 1.60 --profile minimal
+      - run: cargo test && cargo clippy --all-targets -- -D warnings && cargo package --allow-dirty
+        working-directory: rust
+      - name: Minimum supported Rust version
+        run: cargo +1.60 test
+        working-directory: rust
+
+  sqlserver:
+    runs-on: ubuntu-latest
+    env: { SA_PW: "${{ github.run_id }}-Aa1!x" }
+    services:
+      mssql:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env: { ACCEPT_EULA: "Y", MSSQL_SA_PASSWORD: "${{ github.run_id }}-Aa1!x" }
+        ports: ["1433:1433"]
+        options: --health-cmd "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$MSSQL_SA_PASSWORD\" -Q 'SELECT 1'" --health-interval 10s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install sqlcmd
+        run: |
+          curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo tee /etc/apt/trusted.gpg.d/microsoft.asc
+          curl -sSL https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/prod.list | sudo tee /etc/apt/sources.list.d/mssql-release.list
+          sudo apt-get update && sudo ACCEPT_EULA=Y apt-get install -y mssql-tools18
+      - run: |
+          S="/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P $SA_PW -b"
+          $S -Q "CREATE DATABASE ionepal"
+          $S -d ionepal -i sql/sqlserver/install.sql
+          $S -d ionepal -i sql/sqlserver/install.sql
+          $S -d ionepal -i sql/tests/sqlserver_test.sql
+
+  postgresql:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { pg: ["12", "17"] } }
+    services:
+      postgres:
+        image: postgres:${{ matrix.pg }}
+        env: { POSTGRES_PASSWORD: pw }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 12
+    env: { PGPASSWORD: pw }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          P="psql -h localhost -U postgres -v ON_ERROR_STOP=1"
+          $P -c "CREATE DATABASE ionepal"
+          $P -d ionepal -f sql/postgresql/install.sql
+          $P -d ionepal -f sql/postgresql/install.sql
+          $P -d ionepal -f sql/tests/postgresql_test.sql
+
+  mysql:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { mysql: ["8.0", "8.4"] } }
+    services:
+      mysql:
+        image: mysql:${{ matrix.mysql }}
+        env: { MYSQL_ROOT_PASSWORD: pw, MYSQL_DATABASE: ionepal }
+        ports: ["3306:3306"]
+        options: --health-cmd "mysqladmin ping -ppw" --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          M="mysql -h 127.0.0.1 -uroot -ppw ionepal"
+          $M < sql/mysql/install.sql
+          $M < sql/mysql/install.sql
+          $M < sql/tests/mysql_test.sql
+
+  # The calendar table in every language must be the same generated table.
+  same-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: node tools/check-same-data.mjs

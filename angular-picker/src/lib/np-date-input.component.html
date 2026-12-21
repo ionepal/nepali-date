@@ -1,0 +1,68 @@
+<div [class]="rootClass()" part="root">
+  <div #field class="np-field" part="field">
+    <input #input class="np-input" part="input" type="text" autocomplete="off" spellcheck="false"
+           role="combobox" aria-haspopup="dialog"
+           [attr.aria-controls]="uid + '-popup'"
+           [attr.aria-expanded]="isOpen()"
+           [attr.aria-label]="accessibleName()"
+           [attr.aria-invalid]="error() ? 'true' : null"
+           [attr.aria-required]="required ? 'true' : null"
+           [placeholder]="placeholderText()"
+           [value]="fieldText()"
+           [disabled]="opts().disabled"
+           [readOnly]="opts().readOnly"
+           (input)="onTyping()"
+           (change)="commitTyped()"
+           (keydown)="onInputKeydown($event)"
+           (blur)="onBlur()" />
+    <button type="button" class="np-toggle" part="toggle" tabindex="-1"
+            [attr.aria-label]="opts().strings.openCalendar"
+            [attr.aria-expanded]="isOpen()"
+            [attr.aria-controls]="uid + '-popup'"
+            [disabled]="opts().disabled || opts().readOnly"
+            (click)="toggle()">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M7 3v3M17 3v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 10h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 14h2M14 14h2M8 17h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+  @if (isOpen()) {
+    <div #popup class="np-popup" part="popup" role="dialog"
+         [id]="uid + '-popup'"
+         [attr.aria-label]="dialogLabel()"
+         [class.np-top]="placement() === 'top'"
+         [style.left.px]="popupLeft()">
+      <np-date-picker inPopup
+                      [mode]="opts().mode"
+                      [language]="opts().language"
+                      [devanagariDigits]="_devanagariDigits()"
+                      [firstDayOfWeek]="opts().firstDayOfWeek"
+                      [weekendDays]="opts().weekendDays"
+                      [minDate]="_minDate()"
+                      [maxDate]="_maxDate()"
+                      [isDateDisabled]="_isDateDisabled()"
+                      [dayDecorator]="_dayDecorator()"
+                      [showAdDates]="opts().showAdDates"
+                      [showOtherMonths]="opts().showOtherMonths"
+                      [showTodayButton]="opts().showTodayButton"
+                      [showClearButton]="opts().showClearButton"
+                      [showConfirmButtons]="opts().showConfirmButtons"
+                      [theme]="opts().theme"
+                      [today]="opts().today"
+                      [customTheme]="_customTheme()"
+                      [value]="draftValue()"
+                      [rangeStart]="draftStart()"
+                      [rangeEnd]="draftEnd()"
+                      (dateChange)="onPickedDate($event)"
+                      (rangeChange)="onPickedRange($event)"
+                      (monthChange)="monthChange.emit($event)"
+                      (cleared)="onCleared()"
+                      (confirm)="onConfirm()"
+                      (cancel)="close()"
+                      (escape)="close()"></np-date-picker>
+    </div>
+  }
+</div>

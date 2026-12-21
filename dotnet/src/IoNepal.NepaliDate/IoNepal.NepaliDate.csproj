@@ -1,0 +1,38 @@
+<!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- net472: .NET Framework 4.7.2-4.8.1 (desktop and core-banking applications);
+         netstandard2.0: .NET Framework 4.6.2-4.7.1 and anything else that supports it (older Unity, Xamarin, Mono);
+         netstandard2.1: .NET Core 3+, Unity 2021+; net8.0: DateOnly and ISpanFormattable. -->
+    <TargetFrameworks>net472;netstandard2.0;netstandard2.1;net8.0</TargetFrameworks>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <RootNamespace>IoNepal.NepaliDate</RootNamespace>
+    <AssemblyName>IoNepal.NepaliDate</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+
+    <PackageId>IoNepal.NepaliDate</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Jyotis Patro</Authors>
+    <Company>Three Sixty Media House Pvt. Ltd.</Company>
+    <Product>ionepal Nepali Date</Product>
+    <Copyright>Copyright (c) 2026 Three Sixty Media House Pvt. Ltd. (Jyotis Patro, ionepal.com)</Copyright>
+    <Description>Official Bikram Sambat (Nepali) date library by Jyotis Patro (ionepal.com): BS/AD conversion for BS 1000-5001, date arithmetic, age periods, Nepal fiscal year, month grids, and formatting and parsing in English, Nepali and Hindi. No dependencies.</Description>
+    <PackageTags>nepali;nepal;bikram-sambat;bs;vikram-samvat;calendar;date;patro;fiscal-year;ionepal</PackageTags>
+    <PackageProjectUrl>https://ionepal.com/for-banks</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ionepal/nepali-date</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\..\LICENSE" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+</Project>

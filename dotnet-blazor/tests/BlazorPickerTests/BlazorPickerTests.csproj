@@ -1,0 +1,21 @@
+<!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
+<!-- Render tests of the Blazor pickers with the built-in HtmlRenderer (no test framework). dotnet run -f net8.0|net10.0 -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <TargetFrameworks Condition="'$(LocalTfmOnly)' == 'true'">net10.0</TargetFrameworks>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\..\src\IoNepal.NepaliDate.Blazor\IoNepal.NepaliDate.Blazor.csproj" />
+  </ItemGroup>
+
+</Project>

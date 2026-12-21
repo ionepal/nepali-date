@@ -1,0 +1,28 @@
+<!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
+<!-- Dark colours of the Nepali calendar and date field. Merge this dictionary (or NepaliPickerThemes.Dark()) into
+     Application, Window or control resources; override any single key the same way. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xmlns:local="clr-namespace:IoNepal.NepaliDate.Wpf">
+    <SolidColorBrush x:Key="{x:Static local:NepaliCalendarResources.PrimaryBrushKey}" Color="#7EA6FF" />
+    <SolidColorBrush x:Key="{x:Static local:NepaliCalendarResources.OnPrimaryBrushKey}" Color="#0B1220" />
+    <SolidColorBrush x:Key="{x:Static local:NepaliCalendarResources.BackgroundBrushKey}" Color="#1B1F27" />
+    <SolidColorBrush x:Key="{x:Static local:NepaliCalendarResources.SurfaceBrushKey}" Color="#252B36" />
+    <SolidColorBrush x:Key="{x:Static local:NepaliCalendarResources.TextBrushKey}" Color="#E7EAF0" />
+    <SolidColorBrush x:Key="{x:Static local:NepaliCalendarResources.MutedTextBrushKey}" Color="#8D96A8" />
+    <SolidColorBrush x:Key="{x:Static local:NepaliCalendarResources.WeekendBrushKey}" Color="#FF7A8A" />
+    <SolidColorBrush x:Key="{x:Static local:NepaliCalendarResources.DisabledBrushKey}" Color="#4B5262" />
+    <SolidColorBrush x:Key="{x:Static local:NepaliCalendarResources.RangeBrushKey}" Color="#2A3D66" />
+    <SolidColorBrush x:Key="{x:Static local:NepaliCalendarResources.TodayBorderBrushKey}" Color="#7EA6FF" />
+    <SolidColorBrush x:Key="{x:Static local:NepaliCalendarResources.BorderBrushKey}" Color="#363D4A" />
+    <SolidColorBrush x:Key="{x:Static local:NepaliCalendarResources.HoverBrushKey}" Color="#2B3446" />
+    <CornerRadius x:Key="{x:Static local:NepaliCalendarResources.CornerRadiusKey}">10</CornerRadius>
+    <CornerRadius x:Key="{x:Static local:NepaliCalendarResources.HeaderCornerRadiusKey}">10,10,0,0</CornerRadius>
+    <CornerRadius x:Key="{x:Static local:NepaliCalendarResources.DayCornerRadiusKey}">10</CornerRadius>
+    <sys:Double x:Key="{x:Static local:NepaliCalendarResources.CellSizeKey}">40</sys:Double>
+    <Thickness x:Key="{x:Static local:NepaliCalendarResources.BorderThicknessKey}">1</Thickness>
+    <DropShadowEffect x:Key="{x:Static local:NepaliCalendarResources.ShadowEffectKey}" BlurRadius="18" ShadowDepth="4" Direction="270" Opacity="0.5" Color="#000000" />
+    <FontFamily x:Key="{x:Static local:NepaliCalendarResources.FontFamilyKey}">Segoe UI, Nirmala UI, Mangal</FontFamily>
+    <sys:Double x:Key="{x:Static local:NepaliCalendarResources.FontSizeKey}">14</sys:Double>
+</ResourceDictionary>

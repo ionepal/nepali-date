@@ -1,0 +1,33 @@
+ionepal Nepali Date Licence, version 1.0
+
+Copyright (c) 2026 Three Sixty Media House Pvt. Ltd. (Jyotis Patro, ionepal.com). All rights reserved
+except as granted below.
+
+"The Software" means the ionepal Nepali Date libraries in every language, their source code, and the
+Bikram Sambat month table and test data distributed with them.
+
+1. Free use. Any person or organisation may, free of charge, use, copy and distribute the Software, for any
+   purpose, commercial or not, including as part of their own programs, apps and services, provided that the
+   Software is not modified (section 2) and this notice is kept (section 3).
+
+2. No modified versions. The Bikram Sambat calendar must follow one rule everywhere. You may not distribute,
+   publish or offer as a service a modified version of the Software, its month table or its results, or a
+   port of it to another language, other than ordinary technical changes that do not change any date or
+   result (compiling, bundling, minifying, packaging). To report an error or ask for a change or another
+   language, write to Jyotis Patro at https://ionepal.com/ask; corrections are released to everyone.
+
+3. Notice. Copies of the source code must keep this licence and the copyright line. A program that includes
+   the Software only needs to mention "ionepal Nepali Date by Jyotis Patro (ionepal.com)" where it lists the
+   software it uses, such as a licences or about page.
+
+4. Names. This licence does not allow use of the names "Jyotis Patro" or "ionepal" to endorse or promote
+   other products, other than to state truthfully that the Software is used.
+
+5. Dates. Every date follows Surya-Dhruva 1.0, the Jyotis Patro calendar standard built on the Surya
+   Siddhanta, described at https://ionepal.com/surya-dhruva.
+
+6. No warranty. The Software is provided "as is", without warranty of any kind, express or implied. In no
+   event shall the copyright holder be liable for any claim, damages or other liability arising from the
+   Software or its use.
+
+7. Termination. These permissions end automatically for anyone who breaks this licence.

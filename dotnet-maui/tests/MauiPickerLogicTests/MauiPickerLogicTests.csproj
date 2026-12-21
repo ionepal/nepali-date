@@ -1,0 +1,27 @@
+<!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- A plain console test app (no test framework, no MAUI): compiles the MAUI-independent logic of the
+         IoNepal.NepaliDate.Maui package (src/IoNepal.NepaliDate.Maui/Logic) with the shared picker core. -->
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RootNamespace>MauiPickerLogicTests</RootNamespace>
+    <!-- The linked core has fields the tests do not set. -->
+    <NoWarn>$(NoWarn);CS0649</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\..\dotnet-desktop\src\PickerCore\*.cs" LinkBase="PickerCore" />
+    <Compile Include="..\..\src\IoNepal.NepaliDate.Maui\Logic\*.cs" LinkBase="Logic" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\dotnet\src\IoNepal.NepaliDate\IoNepal.NepaliDate.csproj" />
+  </ItemGroup>
+
+</Project>

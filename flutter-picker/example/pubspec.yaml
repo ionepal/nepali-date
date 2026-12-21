@@ -1,0 +1,17 @@
+# ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE).
+name: ionepal_nepali_date_picker_example
+description: Demo of the ionepal Nepali Date Picker.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  ionepal_nepali_date_picker:
+    path: ..
+
+flutter:
+  uses-material-design: true

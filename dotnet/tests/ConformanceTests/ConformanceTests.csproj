@@ -1,0 +1,28 @@
+<!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- -p:TestFx=net48 runs the same tests on .NET Framework 4.8 against the library's net472 build. -->
+    <TargetFramework Condition="'$(TestFx)' == ''">net8.0</TargetFramework>
+    <TargetFramework Condition="'$(TestFx)' != ''">$(TestFx)</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <!-- Run the tests against the newest installed runtime when 8.0 is not installed. -->
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+
+  <!-- Default: test the net8.0 build of the library. With -p:LibTfm=netstandard2.1 the netstandard2.1 build is
+       tested instead (DateOnly and ISpanFormattable checks are left out). -->
+  <PropertyGroup Condition="'$(LibTfm)' == 'netstandard2.1' Or '$(LibTfm)' == 'netstandard2.0' Or '$(TestFx)' != ''">
+    <DefineConstants>$(DefineConstants);LIB_NETSTANDARD</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\IoNepal.NepaliDate\IoNepal.NepaliDate.csproj" Condition="'$(LibTfm)' == ''" />
+    <ProjectReference Include="..\..\src\IoNepal.NepaliDate\IoNepal.NepaliDate.csproj" Condition="'$(LibTfm)' != ''" SetTargetFramework="TargetFramework=$(LibTfm)" />
+  </ItemGroup>
+
+</Project>

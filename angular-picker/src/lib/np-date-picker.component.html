@@ -1,0 +1,114 @@
+<div #root [class]="rootClass()" part="root" (keydown)="onRootKeydown($event)" (focusout)="markTouched()">
+  <div class="np-sr" aria-live="polite">{{ header().live }}</div>
+  <div class="np-calendar" part="calendar" role="group" [attr.aria-label]="opts().strings.calendar">
+    <div class="np-header" part="header">
+      <button type="button" class="np-nav np-prev" part="nav-button prev-button"
+              [disabled]="!header().canPrev || opts().disabled" [attr.aria-label]="header().prevLabel" (click)="navigate(-1)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="np-title" part="title"
+              [disabled]="viewMode() === 'years' || opts().disabled" [attr.aria-label]="header().titleLabel" (click)="onTitle()">
+        <span class="np-title-text" part="title-text" [id]="uid + '-title'">{{ header().title }}</span>
+        @if (header().adTitle) {
+          <span class="np-ad-title" part="ad-title">{{ header().adTitle }}</span>
+        }
+      </button>
+      <button type="button" class="np-nav np-next" part="nav-button next-button"
+              [disabled]="!header().canNext || opts().disabled" [attr.aria-label]="header().nextLabel" (click)="navigate(1)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    @switch (viewMode()) {
+      @case ('days') {
+        <div class="np-grid" part="grid" role="grid"
+             [attr.aria-labelledby]="uid + '-title'"
+             [attr.aria-multiselectable]="opts().mode === 'range' ? 'true' : null"
+             [attr.aria-readonly]="opts().readOnly ? 'true' : null"
+             [attr.aria-disabled]="opts().disabled ? 'true' : null"
+             (keydown)="onGridKeydown($event)">
+          <div class="np-row np-weekdays" part="weekdays" role="row">
+            @for (w of month().weekdays; track w.weekday) {
+              <div role="columnheader" [class]="w.weekend ? 'np-weekday np-weekend' : 'np-weekday'"
+                   [attr.part]="w.weekend ? 'weekday weekday-weekend' : 'weekday'"
+                   [attr.aria-label]="w.long" [attr.title]="w.long">{{ w.short }}</div>
+            }
+          </div>
+          @for (week of cells(); track $index) {
+            <div class="np-row" part="row" role="row">
+              @for (c of week; track c.key) {
+                @if (c.hidden) {
+                  <div role="gridcell" aria-hidden="true" [class]="c.cls" [attr.part]="c.part"></div>
+                } @else {
+                  <div role="gridcell" [class]="c.cls" [attr.part]="c.part" [attr.data-iso]="c.iso"
+                       [attr.tabindex]="c.focused && !opts().disabled ? 0 : -1"
+                       [attr.aria-label]="c.ariaLabel" [attr.aria-selected]="c.ariaSelected"
+                       [attr.aria-disabled]="c.disabled ? 'true' : null"
+                       [attr.aria-current]="c.today ? 'date' : null"
+                       [attr.title]="c.tooltip" [style]="c.style"
+                       (click)="onDayClick(c.date)">
+                    <span class="np-day-num" part="day-number">{{ c.label }}</span>
+                    @if (c.adLabel) {
+                      <span class="np-day-ad" part="day-ad">{{ c.adLabel }}</span>
+                    }
+                    @if (c.decoLabel) {
+                      <span class="np-day-label" part="day-label">{{ c.decoLabel }}</span>
+                    }
+                    @if (c.dotColor) {
+                      <span class="np-day-dot" part="day-dot" [style.background]="c.dotColor"></span>
+                    }
+                  </div>
+                }
+              }
+            </div>
+          }
+        </div>
+      }
+      @case ('months') {
+        <div class="np-month-grid" part="month-grid" role="group" [attr.aria-label]="opts().strings.chooseMonth"
+             (keydown)="onItemsKeydown($event, 3)">
+          @for (m of monthsView().months; track m.month) {
+            <button type="button"
+                    [class]="'np-month' + (m.selected ? ' np-selected' : '') + (m.current ? ' np-current' : '')"
+                    [attr.part]="'month' + (m.selected ? ' month-selected' : '') + (m.current ? ' month-current' : '')"
+                    [attr.data-month]="m.month" [disabled]="m.disabled" [attr.tabindex]="m.current ? 0 : -1"
+                    [attr.aria-current]="m.current ? 'true' : null" [attr.aria-pressed]="m.selected"
+                    (click)="onMonthClick(m.month)">{{ m.label }}</button>
+          }
+        </div>
+      }
+      @case ('years') {
+        <div class="np-year-grid" part="year-grid" role="group" [attr.aria-label]="opts().strings.chooseYear"
+             (keydown)="onItemsKeydown($event, 4)">
+          @for (y of yearsView().years; track y.year; let first = $first) {
+            <button type="button"
+                    [class]="'np-year' + (y.selected ? ' np-selected' : '') + (y.current ? ' np-current' : '')"
+                    [attr.part]="'year' + (y.selected ? ' year-selected' : '') + (y.current ? ' year-current' : '')"
+                    [attr.data-year]="y.year" [disabled]="y.disabled"
+                    [attr.tabindex]="(yearsHasCurrent() ? y.current : first) ? 0 : -1"
+                    [attr.aria-current]="y.current ? 'true' : null" [attr.aria-pressed]="y.selected"
+                    (click)="onYearClick(y.year)">{{ y.label }}</button>
+          }
+        </div>
+      }
+    }
+
+    @if (showFooter()) {
+      <div class="np-footer" part="footer">
+        @if (opts().showTodayButton) {
+          <button type="button" class="np-btn np-today-btn" part="button today-button" [disabled]="opts().disabled"
+                  (click)="onToday()">{{ opts().strings.today }}</button>
+        }
+        @if (opts().showClearButton) {
+          <button type="button" class="np-btn np-clear-btn" part="button clear-button"
+                  [disabled]="opts().disabled || opts().readOnly" (click)="onClear()">{{ opts().strings.clear }}</button>
+        }
+        <span class="np-spacer"></span>
+        @if (confirmButtons()) {
+          <button type="button" class="np-btn np-cancel-btn" part="button cancel-button" (click)="onCancel()">{{ opts().strings.cancel }}</button>
+          <button type="button" class="np-btn np-primary-btn np-ok-btn" part="button ok-button" (click)="onOk()">{{ opts().strings.ok }}</button>
+        }
+      </div>
+    }
+  </div>
+</div>

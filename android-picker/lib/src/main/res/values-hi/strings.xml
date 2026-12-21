@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
+<!-- Words of the picker. The same words are built into PickerStrings.kt (a unit test checks that they match). -->
+<!-- np_lang_code tells the picker that this language is installed (each language folder gives its own code); do not override it. -->
+<resources>
+    <string name="np_lang_code">hi</string>
+    <string name="np_today">आज</string>
+    <string name="np_today_marker">आज</string>
+    <string name="np_clear">साफ़ करें</string>
+    <string name="np_cancel">रद्द करें</string>
+    <string name="np_ok">ठीक है</string>
+    <string name="np_previous_month">पिछला महीना</string>
+    <string name="np_next_month">अगला महीना</string>
+    <string name="np_previous_year">पिछला वर्ष</string>
+    <string name="np_next_year">अगला वर्ष</string>
+    <string name="np_previous_years">पिछले वर्ष</string>
+    <string name="np_next_years">अगले वर्ष</string>
+    <string name="np_choose_month">महीना चुनें</string>
+    <string name="np_choose_year">वर्ष चुनें</string>
+    <string name="np_choose_date">तिथि चुनें</string>
+    <string name="np_open_calendar">कैलेंडर खोलें</string>
+    <string name="np_range_start">आरंभ तिथि</string>
+    <string name="np_range_end">अंतिम तिथि</string>
+    <string name="np_placeholder">वर्ष-माह-दिन</string>
+    <string name="np_invalid_date">मान्य तिथि नहीं है</string>
+    <string name="np_date_not_allowed">यह तिथि नहीं चुनी जा सकती</string>
+</resources>

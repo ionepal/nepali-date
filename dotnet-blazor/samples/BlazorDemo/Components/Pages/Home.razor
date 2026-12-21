@@ -1,0 +1,89 @@
+@* ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). *@
+@page "/"
+@rendermode InteractiveServer
+
+<h1>ionepal Nepali Date Picker for Blazor</h1>
+@if (ready)
+{
+    <span id="ready" hidden></span>
+}
+
+<div class="demo-grid">
+    <section id="s-inline-en">
+        <h2>Inline calendar (English)</h2>
+        <NepaliCalendar id="cal-en" @bind-Value="inlineEn" Language="en" Today="today" ShowClearButton="true"
+                        MonthChanged="m => shown = m.ToString()" />
+        <div class="out" id="cal-en-out">@(inlineEn?.ToString() ?? "none") · @shown</div>
+    </section>
+
+    <section id="s-inline-ne">
+        <h2>नेपाली, AD dates, holidays, limits</h2>
+        <NepaliCalendar id="cal-ne" @bind-Value="inlineNe" Today="today" ShowAdDates="true"
+                        MinDate="NepaliDate.Of(2082, 1, 5)" MaxDate="NepaliDate.Of(2082, 3, 20)"
+                        IsDateDisabled="d => d.Day == 20" DayDecorator="Holiday" />
+        <div class="out" id="cal-ne-out">@(inlineNe?.ToString() ?? "none")</div>
+    </section>
+
+    <section id="s-dark" class="dark">
+        <h2>हिन्दी, dark theme, week starts Monday</h2>
+        <NepaliCalendar id="cal-hi" @bind-Value="inlineHi" Language="hi" Theme="NepaliPickerTheme.Dark" FirstDayOfWeek="1"
+                        WeekendDays="weekend" Today="today" />
+    </section>
+
+    <section id="s-form">
+        <h2>EditForm with validation</h2>
+        <EditForm Model="form" OnValidSubmit="() => submitted = form.BirthDate?.ToString()" FormName="dob">
+            <DataAnnotationsValidator />
+            <label for="dob">Date of birth (BS)</label>
+            <NepaliDatePicker id="dob" @bind-Value="form.BirthDate" Language="en" Today="today" DisplayName="Date of birth"
+                              MaxDate="NepaliDate.Of(2082, 12, 30)" OnOpen="() => opens++" OnClose="() => closes++" />
+            <ValidationMessage For="() => form.BirthDate" />
+            <button class="submit" id="submit" type="submit">Save</button>
+        </EditForm>
+        <div class="out" id="form-out">value: @(form.BirthDate?.ToString() ?? "none") · AD: @(form.BirthDate.ToDateTime()?.ToString("yyyy-MM-dd") ?? "-") · submitted: @(submitted ?? "-") · open/close: @opens/@closes</div>
+    </section>
+
+    <section id="s-range">
+        <h2>Date range picker</h2>
+        <NepaliDateRangePicker id="range" @bind-RangeStart="rangeStart" @bind-RangeEnd="rangeEnd" Language="en" Today="today" />
+        <div class="out" id="range-out">@(rangeStart?.ToString() ?? "none") / @(rangeEnd?.ToString() ?? "none")</div>
+    </section>
+
+    <section id="s-themed">
+        <h2>Nepali picker, custom theme</h2>
+        <NepaliDatePicker id="themed" @bind-Value="themed" Today="today" ShowClearButton="true"
+                          CustomTheme="customTheme" />
+        <div class="out" id="themed-out">@(themed?.ToString() ?? "none")</div>
+    </section>
+</div>
+
+@code {
+    private static readonly NepaliDate? today = NepaliDate.Of(2082, 1, 3);
+    private static readonly int[] weekend = { 0, 6 };
+    private readonly NepaliPickerThemeOptions customTheme = new() { PrimaryColor = "#8a1538", RangeColor = "#f6dde4", BorderRadius = 6 };
+    private NepaliDate? inlineEn = NepaliDate.Of(2082, 1, 15);
+    private NepaliDate? inlineNe = NepaliDate.Of(2082, 1, 10);
+    private NepaliDate? inlineHi = NepaliDate.Of(2082, 1, 3);
+    private NepaliDate? rangeStart, rangeEnd, themed;
+    private string shown = "";
+    private string? submitted;
+    private int opens, closes;
+    private readonly BirthForm form = new();
+    private bool ready;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender) { ready = true; StateHasChanged(); }
+    }
+
+    private sealed class BirthForm
+    {
+        [Required(ErrorMessage = "Date of birth is required")]
+        public NepaliDate? BirthDate { get; set; }
+    }
+
+    private static NepaliDayDecoration? Holiday(NepaliDate d) =>
+        d.Month == 1 && d.Day == 1 ? new NepaliDayDecoration { DotColor = "#c8102e", Tooltip = "New year" }
+        : d.Month == 1 && d.Day == 11 ? new NepaliDayDecoration { Label = "★", Tooltip = "Festival" }
+        : null;
+}

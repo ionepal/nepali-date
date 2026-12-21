@@ -1,0 +1,32 @@
+<!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- A plain console test app (no test framework). net48 runs the same tests on .NET Framework 4.8 against the
+         net472 builds of the pickers. Usage: PickerTests [folder for rendered PNGs] -->
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>net8.0-windows;net48</TargetFrameworks>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <RollForward>Major</RollForward>
+    <RootNamespace>PickerTests</RootNamespace>
+    <!-- The tests do not set every field of the linked core. -->
+    <NoWarn>$(NoWarn);CS0649</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The UI-free picker core is internal; the tests compile the same source files. -->
+    <Compile Include="..\..\src\PickerCore\*.cs" LinkBase="PickerCore" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\dotnet\src\IoNepal.NepaliDate\IoNepal.NepaliDate.csproj" />
+    <ProjectReference Include="..\..\src\IoNepal.NepaliDate.WinForms\IoNepal.NepaliDate.WinForms.csproj" />
+    <ProjectReference Include="..\..\src\IoNepal.NepaliDate.Wpf\IoNepal.NepaliDate.Wpf.csproj" />
+  </ItemGroup>
+
+</Project>

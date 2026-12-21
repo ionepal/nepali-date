@@ -1,0 +1,65 @@
+<!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <!-- net8.0: .NET 8 and 9 apps; net10.0: .NET 10 and later. Blazor Server, WebAssembly and Web Apps. -->
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <!-- Offline machines with only the .NET 10 targeting pack: dotnet build -p:LocalTfmOnly=true -->
+    <TargetFrameworks Condition="'$(LocalTfmOnly)' == 'true'">net10.0</TargetFrameworks>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>IoNepal.NepaliDate.Blazor</RootNamespace>
+    <AssemblyName>IoNepal.NepaliDate.Blazor</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <StaticWebAssetBasePath>_content/IoNepal.NepaliDate.Blazor</StaticWebAssetBasePath>
+
+    <PackageId>IoNepal.NepaliDate.Blazor</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Jyotis Patro</Authors>
+    <Company>Three Sixty Media House Pvt. Ltd.</Company>
+    <Product>ionepal Nepali Date</Product>
+    <Copyright>Copyright (c) 2026 Three Sixty Media House Pvt. Ltd. (Jyotis Patro, ionepal.com)</Copyright>
+    <Description>Bikram Sambat (Nepali) date pickers for Blazor by Jyotis Patro (ionepal.com): NepaliCalendar (inline), NepaliDatePicker (input field + popup, works in EditForm with validation) and NepaliDateRangePicker. Single date or range, English/Nepali/Hindi, Devanagari digits, limits, disabled days, holiday decorations, light/dark/auto themes with --np-* CSS variables, keyboard, screen readers. Blazor Server, WebAssembly and .NET 8+ Web Apps. Built on IoNepal.NepaliDate.</Description>
+    <PackageTags>nepali;nepal;bikram-sambat;bs;date-picker;datepicker;calendar;blazor;razor;patro;ionepal</PackageTags>
+    <PackageProjectUrl>https://ionepal.com/for-banks</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ionepal/nepali-date</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <!-- As the Razor class library template: the Components.Web package (also works in WebAssembly apps).
+       Offline builds can use the installed shared framework instead: -p:UseAspNetCoreFramework=true -->
+  <ItemGroup Condition="'$(UseAspNetCoreFramework)' != 'true'">
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="8.0.0" Condition="'$(TargetFramework)' == 'net8.0'" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.16" Condition="'$(TargetFramework)' == 'net10.0'" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UseAspNetCoreFramework)' == 'true'">
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The shared, UI-free picker logic of the desktop pickers (linked source, internal). -->
+    <Compile Include="..\..\..\dotnet-desktop\src\PickerCore\*.cs" Link="PickerCore\%(Filename)%(Extension)" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Development: the library project. Packed, this becomes a dependency on IoNepal.NepaliDate 1.0.0. -->
+    <ProjectReference Include="..\..\..\dotnet\src\IoNepal.NepaliDate\IoNepal.NepaliDate.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="BlazorPickerTests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
+<resources>
+    <!-- A platform theme: the pickers take colorPrimary etc. from it (Material 3 / AppCompat themes work too). -->
+    <style name="Theme.Sample" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#FF8E2424</item>
+        <item name="android:colorAccent">#FF8E2424</item>
+        <!-- Every picker of the app uses this style unless a view sets its own. -->
+        <item name="nepaliDatePickerStyle">@style/SamplePicker</item>
+    </style>
+
+    <style name="SamplePicker" parent="NepaliDatePicker">
+        <item name="npBorderRadius">20dp</item>
+        <item name="npElevation">2dp</item>
+    </style>
+</resources>

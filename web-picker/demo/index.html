@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ionepal Nepali Date Picker: demo</title>
+<script type="importmap">
+{ "imports": { "@ionepal/nepali-date": "../../js/src/index.mjs" } }
+</script>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; background: #eef1f6; color: #1c2230; }
+  header { padding: 28px 32px 8px; }
+  h1 { margin: 0 0 4px; font-size: 24px; }
+  header p { margin: 0; color: #5b6478; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; padding: 20px 32px 40px; align-items: start; }
+  section { background: #fff; border-radius: 14px; padding: 18px 18px 20px; box-shadow: 0 1px 3px rgba(15, 23, 42, .08); }
+  section.dark { background: #12151b; color: #e7eaf0; }
+  h2 { margin: 0 0 4px; font-size: 16px; }
+  .note { margin: 0 0 12px; font-size: 13px; color: #6b7487; }
+  section.dark .note { color: #8d96a8; }
+  output { display: block; margin-top: 10px; font: 13px ui-monospace, Consolas, monospace; color: #34405a; min-height: 1.4em; }
+  section.dark output { color: #b9c3d6; }
+  label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  form button { margin-top: 12px; font: inherit; padding: 6px 14px; border-radius: 8px; border: 1px solid #c8cfdb; background: #f6f8fb; cursor: pointer; }
+  .green { --np-primary: #0b7a4b; --np-range: #d4f1e3; --np-today-border: #0b7a4b; --np-surface: #eefaf4; --np-radius: 6px; --np-cell-size: 42px; }
+  nepali-date-picker.parts::part(day-weekend) { font-weight: 700; }
+  nepali-date-picker.parts::part(holiday) { background: #fff3cd; }
+  .popup-host { min-height: 380px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ionepal Nepali Date Picker</h1>
+  <p><code>&lt;nepali-date-picker&gt;</code>: Bikram Sambat dates for any web page, React, Vue or plain HTML.</p>
+</header>
+<main>
+  <section>
+    <h2>Inline, Nepali (default)</h2>
+    <p class="note">language="ne", Devanagari digits, Today and Clear buttons</p>
+    <nepali-date-picker id="p1" value="2082-01-15" show-clear-button></nepali-date-picker>
+    <output id="o1"></output>
+  </section>
+
+  <section class="popup-host">
+    <h2>Field with popup, English, AD dates</h2>
+    <p class="note">popup, language="en", show-ad-dates, type 2082-02-10 or "5 Jestha 2082"</p>
+    <label for="p2">Date of birth</label>
+    <nepali-date-picker id="p2" popup language="en" show-ad-dates value="2082-01-01"></nepali-date-picker>
+    <output id="o2"></output>
+  </section>
+
+  <section>
+    <h2>Range, week starts Monday</h2>
+    <p class="note">mode="range", first-day-of-week="1", weekend-days="0,6"</p>
+    <nepali-date-picker id="p3" mode="range" language="en" first-day-of-week="1" weekend-days="0,6" range-start="2082-01-08" range-end="2082-01-16"></nepali-date-picker>
+    <output id="o3"></output>
+  </section>
+
+  <section class="dark">
+    <h2>Dark preset, Hindi</h2>
+    <p class="note">theme="dark", language="hi", show-ad-dates</p>
+    <nepali-date-picker id="p4" theme="dark" language="hi" show-ad-dates value="2082-09-10"></nepali-date-picker>
+    <output id="o4"></output>
+  </section>
+
+  <section>
+    <h2>Custom theme, holidays, limits</h2>
+    <p class="note">--np-* variables, ::part(), dayDecorator, isDateDisabled (Saturdays), min/max</p>
+    <nepali-date-picker id="p5" class="green parts" language="en" value="2082-01-10" min-date="2082-01-05" max-date="2082-03-20"></nepali-date-picker>
+    <output id="o5"></output>
+  </section>
+
+  <section class="popup-host">
+    <h2>In a form</h2>
+    <p class="note">name="period": submitted as start/end; name="due": yyyy-MM-dd, required</p>
+    <form id="f">
+      <label for="p6">Statement period</label>
+      <nepali-date-picker id="p6" name="period" popup mode="range" language="en" display-format="yyyy-MM-dd"></nepali-date-picker>
+      <label for="p7" style="margin-top:12px">Due date</label>
+      <nepali-date-picker id="p7" name="due" popup required show-confirm-buttons show-clear-button></nepali-date-picker>
+      <button type="submit">Submit</button>
+    </form>
+    <output id="o6"></output>
+  </section>
+</main>
+<script type="module">
+  import '../src/index.mjs';
+
+  const show = (id, text) => { document.getElementById(id).textContent = text; };
+  const p1 = document.getElementById('p1');
+  p1.addEventListener('change', (e) => show('o1', `change: ${e.detail.iso ?? 'cleared'}`));
+  p1.addEventListener('monthchange', (e) => show('o1', `monthchange: ${e.detail.year}-${e.detail.month}`));
+
+  document.getElementById('p2').addEventListener('change', (e) => {
+    const ad = e.detail.ad;
+    show('o2', e.detail.value ? `${e.detail.iso} (AD ${ad.year}-${String(ad.month).padStart(2, '0')}-${String(ad.day).padStart(2, '0')})` : 'cleared');
+  });
+  document.getElementById('p3').addEventListener('rangechange', (e) => show('o3', `rangechange: ${e.detail.startIso} → ${e.detail.endIso ?? '…'}`));
+  document.getElementById('p4').addEventListener('change', (e) => show('o4', `change: ${e.detail.iso}`));
+
+  const p5 = document.getElementById('p5');
+  const holidays = { '2082-01-01': 'New Year', '2082-01-18': 'Holiday', '2082-02-29': 'Festival' };
+  p5.isDateDisabled = (d) => d.weekday === 6;
+  p5.dayDecorator = (d) => {
+    const name = holidays[d.toString()];
+    if (name) return { dotColor: '#d97706', tooltip: name, cssClass: 'holiday' };
+    return d.day === 15 ? { label: 'pay' } : null;
+  };
+  p5.addEventListener('change', (e) => show('o5', `change: ${e.detail.iso}`));
+
+  document.getElementById('f').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(e.target);
+    show('o6', `submitted: period=${data.get('period') ?? ''} due=${data.get('due') ?? ''}`);
+  });
+
+  // demo/index.html#open opens one popup (used for the screenshot)
+  if (location.hash === '#open') customElements.whenDefined('nepali-date-picker').then(() => document.getElementById('p2').show());
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+@* ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). *@
+@* Input field + popup calendar for a start–end range (PICKER-SPEC §2, §5). *@
+@namespace IoNepal.NepaliDate.Blazor
+@implements IAsyncDisposable
+
+<div class="@RootClass" style="@RootStyle" @ref="_rootRef">
+    <div class="np-field">
+        <input @attributes="AdditionalAttributes" type="text" class="np-input" autocomplete="off" spellcheck="false"
+               role="combobox" aria-haspopup="dialog" aria-expanded="@(_open ? "true" : "false")" aria-controls="@PopupId"
+               aria-label="@InputLabel" aria-invalid="@(_errorText != null ? "true" : null)"
+               placeholder="@_options.EffectivePlaceholder" disabled="@Disabled" readonly="@ReadOnly"
+               @bind:get="DisplayText" @bind:set="SetTextAsync" @bind:event="onchange"
+               @onkeydown="OnInputKeyDown" @ref="_inputRef" />
+        <button type="button" class="np-toggle" tabindex="-1" disabled="@(Disabled || ReadOnly)"
+                aria-label="@_options.Strings.OpenCalendar" aria-expanded="@(_open ? "true" : "false")" aria-controls="@PopupId"
+                @onclick="ToggleAsync">@NepaliDatePicker.IconCalendar</button>
+    </div>
+    @if (ShowErrorText && _errorText != null)
+    {
+        <div class="np-error-text" role="alert">@_errorText</div>
+    }
+    @if (_open)
+    {
+        <div class="np-backdrop" @onclick="() => CloseAsync(false)"></div>
+        <div class="np-popup" id="@PopupId" role="dialog" aria-label="@_options.Strings.ChooseRange" @ref="_popupRef">
+            <NepaliCalendar PopupMode="true" AutoFocus="true" Mode="NepaliPickerMode.Range"
+                            RangeStart="_start" RangeEnd="_end" RangeChanged="OnCalendarRangeAsync" Committed="() => CloseAsync(true)"
+                            EscapePressed="() => CloseAsync(true)" MonthChanged="MonthChanged"
+                            Language="@Language" DevanagariDigits="DevanagariDigits" FirstDayOfWeek="FirstDayOfWeek"
+                            WeekendDays="WeekendDays" MinDate="MinDate" MaxDate="MaxDate" IsDateDisabled="IsDateDisabled"
+                            DayDecorator="DayDecorator" ShowAdDates="ShowAdDates" ShowOtherMonths="ShowOtherMonths"
+                            ShowTodayButton="ShowTodayButton" ShowClearButton="ShowClearButton" Today="Today" />
+        </div>
+    }
+</div>

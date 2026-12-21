@@ -1,0 +1,30 @@
+@* ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). *@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <link rel="icon" href="data:," />
+    <title>ionepal Nepali Date Picker for Blazor</title>
+    <link rel="stylesheet" href="_content/IoNepal.NepaliDate.Blazor/nepali-date-picker.css" />
+    <style>
+        body { font-family: system-ui, "Segoe UI", "Nirmala UI", sans-serif; margin: 24px; color: #1c2230; background: #f7f8fb; }
+        h1 { font-size: 22px; margin: 0 0 16px; }
+        .demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; align-items: start; }
+        section { background: #fff; border: 1px solid #e3e7ee; border-radius: 10px; padding: 14px 16px; }
+        section h2 { font-size: 14px; margin: 0 0 10px; color: #445; }
+        section.dark { background: #12151b; border-color: #2a303b; color: #e7eaf0; }
+        section.dark h2 { color: #aab; }
+        .out { font-size: 13px; color: #556; margin-top: 8px; min-height: 1.2em; }
+        .validation-message { color: #c8102e; font-size: 13px; margin-top: 4px; }
+        label { display: block; font-size: 13px; margin-bottom: 4px; }
+        button.submit { display: block; margin-top: 10px; }
+    </style>
+    <HeadOutlet />
+</head>
+<body>
+    <Routes />
+    <script src="_framework/blazor.web.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
+<!-- Words of the picker. The same words are built into PickerStrings.kt (a unit test checks that they match). -->
+<!-- np_lang_code tells the picker that this language is installed (each language folder gives its own code); do not override it. -->
+<resources>
+    <string name="np_lang_code">en</string>
+    <string name="np_today">Today</string>
+    <string name="np_today_marker">today</string>
+    <string name="np_clear">Clear</string>
+    <string name="np_cancel">Cancel</string>
+    <string name="np_ok">OK</string>
+    <string name="np_previous_month">Previous month</string>
+    <string name="np_next_month">Next month</string>
+    <string name="np_previous_year">Previous year</string>
+    <string name="np_next_year">Next year</string>
+    <string name="np_previous_years">Previous years</string>
+    <string name="np_next_years">Next years</string>
+    <string name="np_choose_month">Choose month</string>
+    <string name="np_choose_year">Choose year</string>
+    <string name="np_choose_date">Choose date</string>
+    <string name="np_open_calendar">Open calendar</string>
+    <string name="np_range_start">start of range</string>
+    <string name="np_range_end">end of range</string>
+    <string name="np_placeholder">yyyy-mm-dd</string>
+    <string name="np_invalid_date">Not a valid date</string>
+    <string name="np_date_not_allowed">This date cannot be chosen</string>
+</resources>

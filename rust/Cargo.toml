@@ -1,0 +1,19 @@
+[package]
+name = "ionepal-nepali-date"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.60"
+description = "Bikram Sambat (Nepali) dates BS 1000-5001 by Jyotis Patro, following the Surya-Dhruva 1.0 calendar standard: conversion, date arithmetic, Nepal fiscal year, month grids and formatting in English, Nepali and Hindi."
+license-file = "LICENSE"
+readme = "README.md"
+homepage = "https://ionepal.com/for-banks"
+repository = "https://github.com/ionepal/nepali-date"
+keywords = ["nepali", "calendar", "bikram-sambat", "date", "nepal"]
+categories = ["date-and-time"]
+include = ["src/**/*.rs", "Cargo.toml", "README.md", "LICENSE"]
+
+[lib]
+name = "ionepal_nepali_date"
+path = "src/lib.rs"
+
+[dependencies]

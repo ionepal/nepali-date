@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:np="http://ionepal.com/schemas/nepali-date"
+             xmlns:local="clr-namespace:MauiDemo"
+             x:Class="MauiDemo.MainPage"
+             x:DataType="local:MainViewModel"
+             Title="ionepal Nepali date picker">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <Label Text="Field + popup, English, two-way bound (MVVM)" FontAttributes="Bold" />
+            <np:NepaliDatePicker x:Name="BirthPicker"
+                                 SelectedDate="{Binding BirthDate}"
+                                 SelectedDateChangedCommand="{Binding DateChangedCommand}"
+                                 Language="en"
+                                 ShowAdDates="True"
+                                 ShowClearButton="True"
+                                 Placeholder="Date of birth" />
+            <Label Text="{Binding BirthDateText}" />
+            <Label Text="{Binding Log}" FontSize="12" TextColor="Gray" />
+
+            <Label Text="Typing allowed, Nepali, limits 2080–2085, the 15th disabled" FontAttributes="Bold" />
+            <np:NepaliDatePicker x:Name="TypedPicker"
+                                 AllowTyping="True"
+                                 Language="ne"
+                                 MinimumDate="2080-01-01"
+                                 MaximumDate="2085-12-30"
+                                 IsDateDisabled="{Binding NoFifteenth}"
+                                 DisplayFormat="yyyy-MM-dd" />
+
+            <Label Text="Range in a popup (OK / Cancel), Hindi" FontAttributes="Bold" />
+            <np:NepaliDatePicker SelectionMode="Range"
+                                 Language="hi"
+                                 RangeStart="{Binding From}"
+                                 RangeEnd="{Binding To}"
+                                 RangeChangedCommand="{Binding RangeCommand}" />
+            <Label Text="{Binding RangeText}" />
+
+            <Label Text="Inline calendar: holidays, AD dates, AppThemeBinding colours" FontAttributes="Bold" />
+            <np:NepaliCalendarView x:Name="Inline"
+                                   HorizontalOptions="Start"
+                                   Language="ne"
+                                   ShowAdDates="True"
+                                   ShowClearButton="True"
+                                   DayDecorator="{Binding Holidays}"
+                                   SelectedDate="{Binding BirthDate}"
+                                   PrimaryColor="{AppThemeBinding Light=#0A6B45, Dark=#6EE7B7}"
+                                   OnPrimaryColor="{AppThemeBinding Light=White, Dark=#06281B}" />
+
+            <Label Text="Inline range, dark preset, week starts Monday, Saturday and Sunday off" FontAttributes="Bold" />
+            <np:NepaliCalendarView HorizontalOptions="Start"
+                                   SelectionMode="Range"
+                                   Language="en"
+                                   Theme="Dark"
+                                   FirstDayOfWeek="1"
+                                   WeekendDays="0,6"
+                                   CellSize="40"
+                                   RangeStart="2082-01-08"
+                                   RangeEnd="2082-01-16" />
+
+            <Label Text="Dialogs from code" FontAttributes="Bold" />
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Choose a date" Clicked="OnDialogClicked" />
+                <Button Text="Choose a range" Clicked="OnRangeDialogClicked" />
+            </HorizontalStackLayout>
+            <Label x:Name="DialogResult" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

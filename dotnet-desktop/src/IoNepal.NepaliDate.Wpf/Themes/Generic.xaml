@@ -1,0 +1,418 @@
+<!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
+<!-- Default look of NepaliCalendar and NepaliDatePicker. Every colour, radius and size comes from a
+     NepaliCalendarResources key (DynamicResource), so an app restyles them by defining the same keys. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:IoNepal.NepaliDate.Wpf">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/IoNepal.NepaliDate.Wpf;component/Themes/Light.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- previous / next -->
+    <Style x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type local:NepaliCalendarResources}, ResourceId=NavButtonStyle}" TargetType="{x:Type Button}">
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static local:NepaliCalendarResources.PrimaryBrushKey}}" />
+        <Setter Property="Width" Value="32" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Focusable" Value="True" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="Bg" Background="Transparent" CornerRadius="16">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bg" Property="Background" Value="{DynamicResource {x:Static local:NepaliCalendarResources.HoverBrushKey}}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Bg" Property="Background" Value="{DynamicResource {x:Static local:NepaliCalendarResources.HoverBrushKey}}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource {x:Static local:NepaliCalendarResources.DisabledBrushKey}}" />
+                            <Setter TargetName="Bg" Property="Background" Value="Transparent" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- title and footer buttons -->
+    <Style x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type local:NepaliCalendarResources}, ResourceId=FlatButtonStyle}" TargetType="{x:Type Button}">
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static local:NepaliCalendarResources.TextBrushKey}}" />
+        <Setter Property="Padding" Value="10,4" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="Bg" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bg" Property="Background" Value="{DynamicResource {x:Static local:NepaliCalendarResources.HoverBrushKey}}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Bg" Property="Background" Value="{DynamicResource {x:Static local:NepaliCalendarResources.HoverBrushKey}}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource {x:Static local:NepaliCalendarResources.DisabledBrushKey}}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- one day -->
+    <Style TargetType="{x:Type local:NepaliCalendarDayButton}">
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static local:NepaliCalendarResources.TextBrushKey}}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:NepaliCalendarDayButton}">
+                    <Grid Width="{DynamicResource {x:Static local:NepaliCalendarResources.CellSizeKey}}"
+                          Height="{DynamicResource {x:Static local:NepaliCalendarResources.CellSizeKey}}" Background="Transparent">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border x:Name="BandLeft" Grid.Column="0" Margin="0,3" Visibility="Collapsed"
+                                Background="{DynamicResource {x:Static local:NepaliCalendarResources.RangeBrushKey}}" />
+                        <Border x:Name="BandRight" Grid.Column="1" Margin="0,3" Visibility="Collapsed"
+                                Background="{DynamicResource {x:Static local:NepaliCalendarResources.RangeBrushKey}}" />
+                        <Border Grid.ColumnSpan="2" Margin="3" Background="{Binding DecorationBackground}"
+                                CornerRadius="{DynamicResource {x:Static local:NepaliCalendarResources.DayCornerRadiusKey}}" />
+                        <Border x:Name="Shape" Grid.ColumnSpan="2" Margin="3" Background="Transparent"
+                                CornerRadius="{DynamicResource {x:Static local:NepaliCalendarResources.DayCornerRadiusKey}}" />
+                        <Border x:Name="Ring" Grid.ColumnSpan="2" Margin="3" BorderThickness="1.6" Visibility="Collapsed"
+                                BorderBrush="{DynamicResource {x:Static local:NepaliCalendarResources.TodayBorderBrushKey}}"
+                                CornerRadius="{DynamicResource {x:Static local:NepaliCalendarResources.DayCornerRadiusKey}}" />
+                        <Border x:Name="FocusRing" Grid.ColumnSpan="2" Margin="1" BorderThickness="2" Visibility="Collapsed"
+                                BorderBrush="{DynamicResource {x:Static local:NepaliCalendarResources.PrimaryBrushKey}}"
+                                CornerRadius="{DynamicResource {x:Static local:NepaliCalendarResources.DayCornerRadiusKey}}" />
+                        <TextBlock x:Name="Num" Grid.ColumnSpan="2" Text="{Binding Label}" Foreground="{TemplateBinding Foreground}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <TextBlock x:Name="Ad" Grid.ColumnSpan="2" Text="{Binding AdLabel}" FontSize="9.5" Margin="0,0,6,3"
+                                   HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                   Foreground="{DynamicResource {x:Static local:NepaliCalendarResources.MutedTextBrushKey}}" />
+                        <TextBlock x:Name="Lbl" Grid.ColumnSpan="2" Text="{Binding DecorationLabel}" FontSize="9" Margin="0,3,6,0"
+                                   HorizontalAlignment="Right" VerticalAlignment="Top"
+                                   Foreground="{DynamicResource {x:Static local:NepaliCalendarResources.WeekendBrushKey}}" />
+                        <Ellipse x:Name="Dot" Grid.ColumnSpan="2" Width="5" Height="5" Margin="0,0,0,6" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                                 Fill="{Binding DotBrush}" Visibility="{Binding DotVisibility}" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding IsWeekend}" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource {x:Static local:NepaliCalendarResources.WeekendBrushKey}}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding IsOtherMonth}" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource {x:Static local:NepaliCalendarResources.MutedTextBrushKey}}" />
+                            <Setter TargetName="Num" Property="Opacity" Value="0.75" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding HasDecorationForeground}" Value="True">
+                            <Setter Property="Foreground" Value="{Binding DecorationForeground}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding IsInRangeMiddle}" Value="True">
+                            <Setter TargetName="BandLeft" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="BandRight" Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding IsRangeStartBand}" Value="True">
+                            <Setter TargetName="BandRight" Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding IsRangeEndBand}" Value="True">
+                            <Setter TargetName="BandLeft" Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Shape" Property="Background" Value="{DynamicResource {x:Static local:NepaliCalendarResources.HoverBrushKey}}" />
+                        </Trigger>
+                        <DataTrigger Binding="{Binding IsToday}" Value="True">
+                            <Setter TargetName="Ring" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="Num" Property="FontWeight" Value="SemiBold" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                            <Setter TargetName="Shape" Property="Background" Value="{DynamicResource {x:Static local:NepaliCalendarResources.PrimaryBrushKey}}" />
+                            <Setter Property="Foreground" Value="{DynamicResource {x:Static local:NepaliCalendarResources.OnPrimaryBrushKey}}" />
+                            <Setter TargetName="Ad" Property="Foreground" Value="{DynamicResource {x:Static local:NepaliCalendarResources.OnPrimaryBrushKey}}" />
+                            <Setter TargetName="Lbl" Property="Foreground" Value="{DynamicResource {x:Static local:NepaliCalendarResources.OnPrimaryBrushKey}}" />
+                            <Setter TargetName="Num" Property="FontWeight" Value="SemiBold" />
+                            <Setter TargetName="Num" Property="Opacity" Value="1" />
+                            <Setter TargetName="Ring" Property="Margin" Value="5.5" />
+                            <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource {x:Static local:NepaliCalendarResources.OnPrimaryBrushKey}}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding IsDisabled}" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource {x:Static local:NepaliCalendarResources.DisabledBrushKey}}" />
+                            <Setter TargetName="Shape" Property="Background" Value="Transparent" />
+                            <Setter TargetName="Ad" Property="Foreground" Value="{DynamicResource {x:Static local:NepaliCalendarResources.DisabledBrushKey}}" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </DataTrigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="FocusRing" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- one month or year of the lists -->
+    <Style TargetType="{x:Type local:NepaliCalendarListButton}">
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static local:NepaliCalendarResources.TextBrushKey}}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Margin" Value="4" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:NepaliCalendarListButton}">
+                    <Grid>
+                        <Border x:Name="Shape" Background="Transparent" BorderThickness="1.4" BorderBrush="Transparent"
+                                CornerRadius="{DynamicResource {x:Static local:NepaliCalendarResources.DayCornerRadiusKey}}" />
+                        <Border x:Name="FocusRing" Margin="-2" BorderThickness="2" Visibility="Collapsed"
+                                BorderBrush="{DynamicResource {x:Static local:NepaliCalendarResources.PrimaryBrushKey}}"
+                                CornerRadius="{DynamicResource {x:Static local:NepaliCalendarResources.DayCornerRadiusKey}}" />
+                        <TextBlock x:Name="Text" Text="{Binding Label}" Foreground="{TemplateBinding Foreground}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                            <Setter TargetName="Shape" Property="BorderBrush" Value="{DynamicResource {x:Static local:NepaliCalendarResources.TodayBorderBrushKey}}" />
+                        </DataTrigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Shape" Property="Background" Value="{DynamicResource {x:Static local:NepaliCalendarResources.HoverBrushKey}}" />
+                        </Trigger>
+                        <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                            <Setter TargetName="Shape" Property="Background" Value="{DynamicResource {x:Static local:NepaliCalendarResources.PrimaryBrushKey}}" />
+                            <Setter Property="Foreground" Value="{DynamicResource {x:Static local:NepaliCalendarResources.OnPrimaryBrushKey}}" />
+                            <Setter TargetName="Text" Property="FontWeight" Value="SemiBold" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding IsDisabled}" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource {x:Static local:NepaliCalendarResources.DisabledBrushKey}}" />
+                            <Setter TargetName="Shape" Property="Background" Value="Transparent" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </DataTrigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="FocusRing" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- the calendar -->
+    <Style TargetType="{x:Type local:NepaliCalendar}">
+        <Setter Property="Background" Value="{DynamicResource {x:Static local:NepaliCalendarResources.BackgroundBrushKey}}" />
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static local:NepaliCalendarResources.TextBrushKey}}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource {x:Static local:NepaliCalendarResources.BorderBrushKey}}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource {x:Static local:NepaliCalendarResources.BorderThicknessKey}}" />
+        <Setter Property="FontFamily" Value="{DynamicResource {x:Static local:NepaliCalendarResources.FontFamilyKey}}" />
+        <Setter Property="FontSize" Value="{DynamicResource {x:Static local:NepaliCalendarResources.FontSizeKey}}" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Focusable" Value="True" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:NepaliCalendar}">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{DynamicResource {x:Static local:NepaliCalendarResources.CornerRadiusKey}}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Border Background="{DynamicResource {x:Static local:NepaliCalendarResources.SurfaceBrushKey}}" Padding="8"
+                                    CornerRadius="{DynamicResource {x:Static local:NepaliCalendarResources.HeaderCornerRadiusKey}}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Button Command="{x:Static local:NepaliCalendar.PreviousCommand}" VerticalAlignment="Center"
+                                            Style="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type local:NepaliCalendarResources}, ResourceId=NavButtonStyle}}"
+                                            AutomationProperties.Name="{TemplateBinding PreviousLabel}" ToolTip="{TemplateBinding PreviousLabel}">
+                                        <Path Data="M 5,0 L 0,5 L 5,10" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" />
+                                    </Button>
+                                    <Button Grid.Column="1" Command="{x:Static local:NepaliCalendar.TitleCommand}" Margin="4,0"
+                                            Style="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type local:NepaliCalendarResources}, ResourceId=FlatButtonStyle}}"
+                                            AutomationProperties.Name="{TemplateBinding TitleAccessibleName}">
+                                        <StackPanel>
+                                            <TextBlock Text="{TemplateBinding Title}" FontWeight="SemiBold" FontSize="16" HorizontalAlignment="Center"
+                                                       Foreground="{DynamicResource {x:Static local:NepaliCalendarResources.TextBrushKey}}" />
+                                            <TextBlock Text="{TemplateBinding AdTitle}" Visibility="{TemplateBinding AdTitleVisibility}" FontSize="11" HorizontalAlignment="Center"
+                                                       Foreground="{DynamicResource {x:Static local:NepaliCalendarResources.MutedTextBrushKey}}" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Grid.Column="2" Command="{x:Static local:NepaliCalendar.NextCommand}" VerticalAlignment="Center"
+                                            Style="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type local:NepaliCalendarResources}, ResourceId=NavButtonStyle}}"
+                                            AutomationProperties.Name="{TemplateBinding NextLabel}" ToolTip="{TemplateBinding NextLabel}">
+                                        <Path Data="M 0,0 L 5,5 L 0,10" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" />
+                                    </Button>
+                                </Grid>
+                            </Border>
+                            <Grid Grid.Row="1" Margin="8,4,8,0">
+                                <StackPanel Visibility="{TemplateBinding DaysVisibility}">
+                                    <ItemsControl ItemsSource="{TemplateBinding Weekdays}" Focusable="False">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <UniformGrid Rows="1" Columns="7" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock x:Name="Wd" Text="{Binding ShortName}" ToolTip="{Binding Name}" FontSize="12" Height="28" Padding="0,6,0,0"
+                                                           TextAlignment="Center" Width="{DynamicResource {x:Static local:NepaliCalendarResources.CellSizeKey}}"
+                                                           Foreground="{DynamicResource {x:Static local:NepaliCalendarResources.MutedTextBrushKey}}" />
+                                                <DataTemplate.Triggers>
+                                                    <DataTrigger Binding="{Binding IsWeekend}" Value="True">
+                                                        <Setter TargetName="Wd" Property="Foreground" Value="{DynamicResource {x:Static local:NepaliCalendarResources.WeekendBrushKey}}" />
+                                                    </DataTrigger>
+                                                </DataTemplate.Triggers>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <ItemsControl x:Name="PART_Days" ItemsSource="{TemplateBinding Days}" Focusable="False"
+                                                  KeyboardNavigation.TabNavigation="Once" KeyboardNavigation.DirectionalNavigation="None">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <UniformGrid Rows="6" Columns="7" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <local:NepaliCalendarDayButton Command="{x:Static local:NepaliCalendar.SelectDayCommand}" CommandParameter="{Binding}"
+                                                                               Visibility="{Binding Visibility}" ToolTip="{Binding ToolTip}" IsTabStop="{Binding IsFocusTarget}" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                                <ItemsControl x:Name="PART_List" ItemsSource="{TemplateBinding ListItems}" Visibility="{TemplateBinding ListVisibility}" Focusable="False"
+                                              KeyboardNavigation.TabNavigation="Once" KeyboardNavigation.DirectionalNavigation="None">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <UniformGrid Columns="{Binding ListColumns, RelativeSource={RelativeSource AncestorType={x:Type local:NepaliCalendar}}}" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <local:NepaliCalendarListButton Command="{x:Static local:NepaliCalendar.SelectItemCommand}" CommandParameter="{Binding}"
+                                                                            IsTabStop="{Binding IsFocusTarget}" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Grid>
+                            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="8,2,8,8" Visibility="{TemplateBinding FooterVisibility}">
+                                <Button Command="{x:Static local:NepaliCalendar.TodayCommand}" Visibility="{TemplateBinding TodayButtonVisibility}" Margin="6,0"
+                                        Style="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type local:NepaliCalendarResources}, ResourceId=FlatButtonStyle}}"
+                                        Foreground="{DynamicResource {x:Static local:NepaliCalendarResources.PrimaryBrushKey}}">
+                                    <TextBlock Text="{Binding TodayLabel, RelativeSource={RelativeSource AncestorType={x:Type local:NepaliCalendar}}}" FontWeight="SemiBold" />
+                                </Button>
+                                <Button Command="{x:Static local:NepaliCalendar.ClearCommand}" Visibility="{TemplateBinding ClearButtonVisibility}" Margin="6,0"
+                                        Style="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type local:NepaliCalendarResources}, ResourceId=FlatButtonStyle}}"
+                                        Foreground="{DynamicResource {x:Static local:NepaliCalendarResources.MutedTextBrushKey}}">
+                                    <TextBlock Text="{Binding ClearLabel, RelativeSource={RelativeSource AncestorType={x:Type local:NepaliCalendar}}}" FontWeight="SemiBold" />
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- the drop-down field -->
+    <Style TargetType="{x:Type local:NepaliDatePicker}">
+        <Setter Property="Background" Value="{DynamicResource {x:Static local:NepaliCalendarResources.BackgroundBrushKey}}" />
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static local:NepaliCalendarResources.TextBrushKey}}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource {x:Static local:NepaliCalendarResources.BorderBrushKey}}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource {x:Static local:NepaliCalendarResources.BorderThicknessKey}}" />
+        <Setter Property="FontFamily" Value="{DynamicResource {x:Static local:NepaliCalendarResources.FontFamilyKey}}" />
+        <Setter Property="FontSize" Value="{DynamicResource {x:Static local:NepaliCalendarResources.FontSizeKey}}" />
+        <Setter Property="Padding" Value="8,6" />
+        <Setter Property="MinWidth" Value="200" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:NepaliDatePicker}">
+                    <Grid>
+                        <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{TemplateBinding PlaceholderText}" Visibility="{TemplateBinding PlaceholderVisibility}" Margin="{TemplateBinding Padding}"
+                                           Padding="2,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"
+                                           Foreground="{DynamicResource {x:Static local:NepaliCalendarResources.MutedTextBrushKey}}" />
+                                <TextBox x:Name="PART_TextBox" BorderThickness="0" Background="Transparent" Foreground="{TemplateBinding Foreground}"
+                                         CaretBrush="{TemplateBinding Foreground}" Padding="{TemplateBinding Padding}" VerticalContentAlignment="Center"
+                                         IsReadOnly="{TemplateBinding IsReadOnly}" />
+                                <ToggleButton x:Name="PART_Button" Grid.Column="1" Focusable="False" Width="34" Cursor="Hand"
+                                              IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                              Foreground="{DynamicResource {x:Static local:NepaliCalendarResources.MutedTextBrushKey}}">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                            <Border x:Name="Bg" Background="Transparent" CornerRadius="5" Margin="3">
+                                                <Canvas Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <Rectangle Canvas.Top="1.5" Width="14" Height="12.5" RadiusX="2.5" RadiusY="2.5" StrokeThickness="1.5"
+                                                               Stroke="{TemplateBinding Foreground}" />
+                                                    <Line X1="0" Y1="5.5" X2="14" Y2="5.5" StrokeThickness="1.5" Stroke="{TemplateBinding Foreground}" />
+                                                    <Line X1="4" Y1="0" X2="4" Y2="3" StrokeThickness="1.5" StrokeStartLineCap="Round" Stroke="{TemplateBinding Foreground}" />
+                                                    <Line X1="10" Y1="0" X2="10" Y2="3" StrokeThickness="1.5" StrokeStartLineCap="Round" Stroke="{TemplateBinding Foreground}" />
+                                                    <Rectangle Canvas.Left="3" Canvas.Top="8" Width="2.5" Height="2.5" Fill="{TemplateBinding Foreground}" />
+                                                </Canvas>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Bg" Property="Background" Value="{DynamicResource {x:Static local:NepaliCalendarResources.HoverBrushKey}}" />
+                                                    <Setter Property="Foreground" Value="{DynamicResource {x:Static local:NepaliCalendarResources.PrimaryBrushKey}}" />
+                                                </Trigger>
+                                                <Trigger Property="IsChecked" Value="True">
+                                                    <Setter Property="Foreground" Value="{DynamicResource {x:Static local:NepaliCalendarResources.PrimaryBrushKey}}" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
+                            </Grid>
+                        </Border>
+                        <Popup x:Name="PART_Popup" StaysOpen="False" Placement="Bottom" PlacementTarget="{Binding ElementName=Frame}" AllowsTransparency="True"
+                               IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                            <Border Margin="0,4,14,14" CornerRadius="{DynamicResource {x:Static local:NepaliCalendarResources.CornerRadiusKey}}"
+                                    Background="{DynamicResource {x:Static local:NepaliCalendarResources.BackgroundBrushKey}}"
+                                    Effect="{DynamicResource {x:Static local:NepaliCalendarResources.ShadowEffectKey}}">
+                                <local:NepaliCalendar x:Name="PART_Calendar" />
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource {x:Static local:NepaliCalendarResources.PrimaryBrushKey}}" />
+                        </Trigger>
+                        <Trigger Property="HasInputError" Value="True">
+                            <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource {x:Static local:NepaliCalendarResources.WeekendBrushKey}}" />
+                        </Trigger>
+                        <Trigger Property="IsReadOnly" Value="True">
+                            <Setter TargetName="PART_Button" Property="IsEnabled" Value="False" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.6" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>
