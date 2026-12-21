@@ -35,6 +35,9 @@ jobs:
 
   angular-picker:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        workspace: [ci, ci-latest]   # Angular 17 and Angular 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -43,10 +46,10 @@ jobs:
       - name: Build and test the Angular library
         run: |
           node prepare.mjs
-          npm install
+          npm ci
           npx ng build ngx-nepali-date-picker
           npx ng test ngx-nepali-date-picker --watch=false --browsers=ChromeHeadless
-        working-directory: angular-picker/ci
+        working-directory: angular-picker/${{ matrix.workspace }}
         env:
           CHROME_BIN: /usr/bin/google-chrome
 

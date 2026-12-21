@@ -173,20 +173,24 @@ renders from and that its browser tests cover. The Angular components only bind 
 
 ## Build and test (CI)
 
-The library is an ng-packagr project. The `ci/` folder is a minimal Angular 17 workspace that builds and tests it:
+The library is an ng-packagr project. The `ci/` folder is a minimal Angular 17 workspace (the oldest supported
+major) that builds and tests it; `ci/package-lock.json` pins its tools:
 
 ```sh
 cd angular-picker/ci
 node prepare.mjs            # checks the generated CSS, copies the library to projects/, packs ../../js and ../../web-picker to vendor/
-npm install                 # first run; commit the lock file in your CI repo and use `npm ci` afterwards
+npm ci                      # installs the versions in package-lock.json
 npx ng build ngx-nepali-date-picker                                    # -> ci/dist/ngx-nepali-date-picker
 npx ng test ngx-nepali-date-picker --watch=false --browsers=ChromeHeadless
 ```
 
-In a container running as root, add a Karma launcher with `--no-sandbox` or set `CHROME_BIN`. To check other
-Angular majors, change the `^17.3.0` versions in `ci/package.json` (for example to `^20.0.0`, with matching
-`typescript`, `zone.js` and `ng-packagr` versions) and run the same commands. Publish from
-`ci/dist/ngx-nepali-date-picker`.
+`ng test` needs Chrome: set `CHROME_BIN` to its path if Karma does not find it, and in a container running as root
+add a Karma launcher with `--no-sandbox`. `prepare.mjs` leaves the two vendored packages without a hash in the lock
+file, so `npm ci` keeps working after `js/` or `web-picker/` change.
+
+`ci-latest/` is the same workspace on the newest supported major (Angular 20, TypeScript 5.8, zone.js 0.15, with its
+own `package-lock.json`): run the same four commands there so both ends of the supported range are built and tested.
+Publish from `ci/dist/ngx-nepali-date-picker`.
 
 ## License
 
