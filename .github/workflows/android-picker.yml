@@ -63,6 +63,7 @@ jobs:
         shell: bash
         run: |
           { echo "### Emulator tests, API ${{ matrix.api-level }}"; echo '```'; tail -n 80 emulator-out.txt 2>/dev/null || echo "(no output file)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ -f emulator-out.txt ]; then echo "::error title=emulator-out.txt::$(tail -n 40 emulator-out.txt | sed -e 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

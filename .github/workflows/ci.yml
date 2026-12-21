@@ -132,6 +132,8 @@ jobs:
         shell: bash
         run: |
           { echo "### Browser test"; echo '```'; tail -n 80 browser-out.txt 2>/dev/null; echo '```'; echo "### Demo app"; echo '```'; tail -n 40 demo-out.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ -f browser-out.txt ]; then echo "::error title=browser-out.txt::$(tail -n 40 browser-out.txt | sed -e 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; fi
+          if [ -f demo-out.txt ]; then echo "::error title=demo-out.txt::$(tail -n 40 demo-out.txt | sed -e 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; fi
       - run: dotnet pack dotnet-blazor/src/IoNepal.NepaliDate.Blazor -c Release -o artifacts
 
   java:
@@ -316,6 +318,7 @@ jobs:
         shell: bash
         run: |
           { echo "### MySQL ${{ matrix.mysql }} output"; echo '```'; tail -n 80 mysql-out.txt 2>/dev/null || echo "(no output file)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ -f mysql-out.txt ]; then echo "::error title=mysql-out.txt::$(tail -n 40 mysql-out.txt | sed -e 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; fi
 
   # The calendar table in every language must be the same generated table.
   same-data:
