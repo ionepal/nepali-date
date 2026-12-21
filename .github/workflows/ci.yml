@@ -122,9 +122,16 @@ jobs:
           dotnet run --project dotnet-blazor/tests/BlazorPickerTests -c Release -f net10.0 --no-build
       - name: Browser tests (demo app + headless Chrome)
         run: |
-          dotnet run --project dotnet-blazor/samples/BlazorDemo -c Release --urls http://127.0.0.1:5123 &
-          for i in $(seq 1 60); do curl -sf http://127.0.0.1:5123 >/dev/null && break; sleep 2; done
-          node dotnet-blazor/tests/browser/run-chrome.mjs --url http://127.0.0.1:5123 --profile ./cp --chrome google-chrome --no-sandbox
+          set -o pipefail
+          dotnet build dotnet-blazor/samples/BlazorDemo -c Release
+          dotnet run --project dotnet-blazor/samples/BlazorDemo -c Release --no-build --urls http://127.0.0.1:5123 > demo-out.txt 2>&1 &
+          for i in $(seq 1 150); do curl -sf http://127.0.0.1:5123 >/dev/null && break; sleep 2; done
+          node dotnet-blazor/tests/browser/run-chrome.mjs --url http://127.0.0.1:5123 --profile ./cp --chrome google-chrome --no-sandbox 2>&1 | tee browser-out.txt
+      - name: Show the end of the output on the run page
+        if: failure()
+        shell: bash
+        run: |
+          { echo "### Browser test"; echo '```'; tail -n 80 browser-out.txt 2>/dev/null; echo '```'; echo "### Demo app"; echo '```'; tail -n 40 demo-out.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - run: dotnet pack dotnet-blazor/src/IoNepal.NepaliDate.Blazor -c Release -o artifacts
 
   java:
@@ -298,11 +305,17 @@ jobs:
         options: --health-cmd "mysqladmin ping -ppw" --health-interval 5s --health-retries 20
     steps:
       - uses: actions/checkout@v4
-      - run: |
+      - name: Install twice, then run the tests
+        shell: bash
+        run: |
+          set -o pipefail
           M="mysql -h 127.0.0.1 -uroot -ppw ionepal"
-          $M < sql/mysql/install.sql
-          $M < sql/mysql/install.sql
-          $M < sql/tests/mysql_test.sql
+          { mysql --version; $M -e "SELECT VERSION()"; $M < sql/mysql/install.sql && $M < sql/mysql/install.sql && $M < sql/tests/mysql_test.sql; } 2>&1 | tee mysql-out.txt
+      - name: Show the end of the output on the run page
+        if: failure()
+        shell: bash
+        run: |
+          { echo "### MySQL ${{ matrix.mysql }} output"; echo '```'; tail -n 80 mysql-out.txt 2>/dev/null || echo "(no output file)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
   # The calendar table in every language must be the same generated table.
   same-data:

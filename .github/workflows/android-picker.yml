@@ -57,7 +57,12 @@ jobs:
           target: ${{ matrix.api-level >= 30 && 'google_apis' || 'default' }}
           disable-animations: true
           working-directory: android-picker
-          script: gradle --stacktrace :lib:connectedDebugAndroidTest
+          script: bash -c 'set -o pipefail; gradle --stacktrace :lib:connectedDebugAndroidTest 2>&1 | tee "$GITHUB_WORKSPACE/emulator-out.txt"'
+      - name: Show the end of the output on the run page
+        if: failure()
+        shell: bash
+        run: |
+          { echo "### Emulator tests, API ${{ matrix.api-level }}"; echo '```'; tail -n 80 emulator-out.txt 2>/dev/null || echo "(no output file)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
