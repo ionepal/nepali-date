@@ -123,8 +123,9 @@ jobs:
       - name: Browser tests (demo app + headless Chrome)
         run: |
           set -o pipefail
-          dotnet build dotnet-blazor/samples/BlazorDemo -c Release
-          dotnet run --project dotnet-blazor/samples/BlazorDemo -c Release --no-build --urls http://127.0.0.1:5123 > demo-out.txt 2>&1 &
+          # Publish, so the stylesheet and Blazor script are served the way a real deployment serves them.
+          dotnet publish dotnet-blazor/samples/BlazorDemo -c Release -o demo-pub
+          (cd demo-pub && dotnet BlazorDemo.dll --urls http://127.0.0.1:5123 > ../demo-out.txt 2>&1 &)
           for i in $(seq 1 150); do curl -sf http://127.0.0.1:5123 >/dev/null && break; sleep 2; done
           node dotnet-blazor/tests/browser/run-chrome.mjs --url http://127.0.0.1:5123 --profile ./cp --chrome google-chrome --no-sandbox 2>&1 | tee browser-out.txt
       - name: Show the end of the output on the run page
