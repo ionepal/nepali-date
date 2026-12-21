@@ -1,5 +1,5 @@
 # ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE).
-# .NET MAUI picker: logic tests, Android + Windows builds and pack (Windows), iOS + Mac Catalyst builds (macOS).
+# .NET MAUI picker: logic tests, Android + Windows builds and pack (Windows), the macOS jobs are in apple.yml.
 name: MAUI picker
 on:
   push:
@@ -35,24 +35,3 @@ jobs:
         with:
           name: IoNepal.NepaliDate.Maui-nupkg
           path: artifacts/IoNepal.NepaliDate.Maui.*.nupkg
-
-  dotnet-maui-macos:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Select the newest Xcode on the runner (MAUI 10 needs a recent Xcode)
-        run: |
-          XCODE="$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)"
-          echo "Using $XCODE"
-          sudo xcode-select -s "$XCODE/Contents/Developer"
-          xcodebuild -version
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: 10.0.x
-      - run: dotnet workload install maui
-      - name: Build the library for iOS and Mac Catalyst
-        run: |
-          dotnet build dotnet-maui/src/IoNepal.NepaliDate.Maui -c Release -f net10.0-ios
-          dotnet build dotnet-maui/src/IoNepal.NepaliDate.Maui -c Release -f net10.0-maccatalyst
-      - name: Build the demo app for Mac Catalyst
-        run: dotnet build dotnet-maui/samples/MauiDemo -c Release -f net10.0-maccatalyst

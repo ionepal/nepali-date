@@ -185,21 +185,6 @@ jobs:
           flutter build web
         working-directory: flutter-picker/example
 
-  swift:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: swift build
-      - run: swift test
-      - name: Build for iOS
-        run: xcodebuild -scheme IoNepalNepaliDate -destination 'generic/platform=iOS' build
-      - name: Build the date picker for iOS
-        run: xcodebuild -scheme IoNepalNepaliDatePicker -destination 'generic/platform=iOS' build
-      - name: Picker tests on the iOS simulator
-        run: |
-          DEVICE=$(xcrun simctl list devices available | grep -m1 -o 'iPhone [0-9][0-9]*[^(]*' | sed 's/ *$//')
-          xcodebuild test -scheme IoNepalNepaliDate-Package -destination "platform=iOS Simulator,name=$DEVICE" -only-testing:IoNepalNepaliDatePickerTests
-
   python:
     runs-on: ubuntu-latest
     # Official Python images, so old versions (3.8) keep being tested after runners drop them.
