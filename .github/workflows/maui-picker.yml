@@ -1,6 +1,15 @@
 # ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE).
-# GitHub Actions jobs for IoNepal.NepaliDate.Maui, to merge under `jobs:` in .github/workflows/ci.yml
-# (paths are relative to the repository root, the libraries/ folder).
+# .NET MAUI picker: logic tests, Android + Windows builds and pack (Windows), iOS + Mac Catalyst builds (macOS).
+name: MAUI picker
+on:
+  push:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
 
   dotnet-maui-windows:
     runs-on: windows-latest

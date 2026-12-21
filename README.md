@@ -41,6 +41,8 @@ design is in [PICKER-SPEC.md](PICKER-SPEC.md).
 | iOS / macOS (SwiftUI and UIKit) | Swift Package product `IoNepalNepaliDatePicker` | [swift](swift/PICKER-README.md) |
 | Windows Forms (.NET Framework 4.7.2+, .NET 8+) | `dotnet add package IoNepal.NepaliDate.WinForms` | [dotnet-desktop](dotnet-desktop) |
 | WPF (.NET Framework 4.7.2+, .NET 8+) | `dotnet add package IoNepal.NepaliDate.Wpf` | [dotnet-desktop](dotnet-desktop) |
+| Blazor (Server, WebAssembly, .NET 8+ web apps) | `dotnet add package IoNepal.NepaliDate.Blazor` | [dotnet-blazor](dotnet-blazor) |
+| .NET MAUI (Android, iOS, Mac, Windows) | `dotnet add package IoNepal.NepaliDate.Maui` | [dotnet-maui](dotnet-maui) |
 
 ```js
 import { NepaliDate } from '@ionepal/nepali-date';

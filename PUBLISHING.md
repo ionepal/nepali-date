@@ -22,7 +22,7 @@ Packages per site (the date pickers are published with the same accounts):
 | Site | Packages |
 |---|---|
 | npm | `@ionepal/nepali-date`, `@ionepal/nepali-date-picker`, `@ionepal/ngx-nepali-date-picker` |
-| NuGet | `IoNepal.NepaliDate`, `IoNepal.NepaliDate.WinForms`, `IoNepal.NepaliDate.Wpf` |
+| NuGet | `IoNepal.NepaliDate`, `IoNepal.NepaliDate.WinForms`, `IoNepal.NepaliDate.Wpf`, `IoNepal.NepaliDate.Blazor`, `IoNepal.NepaliDate.Maui` |
 | Maven Central | `com.ionepal:nepali-date`, `com.ionepal:nepali-date-picker` |
 | pub.dev | `ionepal_nepali_date`, `ionepal_nepali_date_picker` |
 | PyPI / crates.io / Packagist | `ionepal-nepali-date` / `ionepal-nepali-date` / `ionepal/nepali-date` |

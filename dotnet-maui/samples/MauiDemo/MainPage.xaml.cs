@@ -68,14 +68,24 @@ public partial class MainPage : ContentPage
         }
         catch (Exception ex)
         {
-            File.WriteAllText(Path.Combine(folder, "error.txt"), ex.ToString());
+            var stack = (Layout)((ScrollView)Content).Content;
+            string sizes = $"page {Width}x{Height}, scroll {Content.Width}x{Content.Height}\n";
+            foreach (var child in stack.Children)
+                if (child is VisualElement v) sizes += $"{v.GetType().Name} {v.Width}x{v.Height}\n";
+            File.WriteAllText(Path.Combine(folder, "error.txt"), sizes + ex);
         }
     }
 
     private static async Task Save(VisualElement view, string file)
     {
-        var shot = await view.CaptureAsync();
-        if (shot == null) { File.WriteAllText(file + ".null.txt", "no capture"); return; }
+        IScreenshotResult? shot = null;
+        for (int attempt = 0; shot == null; attempt++)
+        {
+            try { shot = await view.CaptureAsync(); }
+            catch (ArgumentException) when (attempt < 10) { }   // not laid out yet
+            if (shot == null) await Task.Delay(1000);
+            if (attempt >= 10) { File.WriteAllText(file + ".null.txt", "no capture"); return; }
+        }
         using var src = await shot.OpenReadAsync(ScreenshotFormat.Png);
         using var dst = File.Create(file);
         await src.CopyToAsync(dst);

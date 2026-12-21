@@ -5,7 +5,7 @@
     <TargetFrameworks>net10.0-android;net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
     <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
     <!-- Build only some targets, e.g. on a machine without the iOS/Android tooling:
-         dotnet build -p:MauiTargets=net10.0-windows10.0.19041.0 -->
+         dotnet build -p:MauiTargets=net10.0-windows10.0.19041.0 (one target) -->
     <TargetFrameworks Condition="'$(MauiTargets)' != ''">$(MauiTargets)</TargetFrameworks>
     <UseMaui>true</UseMaui>
     <SingleProject>false</SingleProject>

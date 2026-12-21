@@ -216,7 +216,7 @@ Events: `DateSelected` (`NepaliDateChangedEventArgs`: `OldDate`, `NewDate`) and 
 (`NepaliRangeChangedEventArgs`: `Start`, `End`) — raised for changes by the user and by code.
 
 `NepaliCalendarView` only: event `MonthChanged` (`Year`, `Month`), read-only `DisplayYear` / `DisplayMonth`,
-methods `ShowMonth(year, month)` and `ShowSelectedOrToday()`.
+methods `ShowMonth(year, month)`, `ShowSelectedOrToday()`, `ShowMonthChooser()` and `ShowYearChooser()`.
 
 `NepaliDatePicker` only:
 
@@ -237,6 +237,8 @@ methods `ShowMonth(year, month)` and `ShowSelectedOrToday()`.
 
 - Days are tapped (no keyboard arrow navigation inside the grid). On Windows and Mac the header and footer buttons
   can be reached with Tab.
+- With `AllowTyping` the field's inner Entry has the platform border/underline removed (only that Entry; other
+  Entries of the app are not touched).
 - iOS: the popup uses `UIModalPresentationStyle.OverFullScreen`, so the page behind stays visible under the dim.
 
 ## Licence
