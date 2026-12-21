@@ -42,6 +42,15 @@ android {
         compose = true
     }
 
+    // The instrumented-test APK would otherwise target minSdk (21): on API 23+ devices Android then shows the
+    // legacy "review permissions" screen over every test activity and the emulator tests hang.
+    testOptions {
+        targetSdk = 35
+    }
+    lint {
+        targetSdk = 35
+    }
+
     publishing {
         singleVariant("release") {
             withSourcesJar()

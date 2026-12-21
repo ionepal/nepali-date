@@ -19,7 +19,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.10.2" }
       # JVM unit tests of the shared logic, the release AAR and the sample APK.
-      - run: gradle --stacktrace :lib:testDebugUnitTest :lib:assembleRelease :sample:assembleDebug
+      - run: gradle --stacktrace :lib:testDebugUnitTest :lib:lint :lib:assembleRelease :sample:assembleDebug
         working-directory: android-picker
       # The Maven publication (AAR, sources, javadoc, POM) into build/staging-deploy, unsigned.
       - run: gradle --stacktrace :lib:publishReleasePublicationToStagingRepository

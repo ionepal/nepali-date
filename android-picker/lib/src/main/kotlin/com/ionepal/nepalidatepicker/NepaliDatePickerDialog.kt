@@ -7,6 +7,7 @@ import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.InsetDrawable
+import android.os.Build
 import android.util.TypedValue
 import android.view.KeyEvent
 import android.view.View
@@ -126,7 +127,8 @@ class NepaliDatePickerDialog private constructor(b: Builder) {
         dialog.setCancelable(b.cancelable)
         dialog.window?.let { w ->
             w.setBackgroundDrawable(InsetDrawable(ColorDrawable(Color.TRANSPARENT), dp(16f)))
-            if (theme.elevation > 0f) w.setElevation(theme.elevation)
+            // Window.setElevation exists from API 22; on API 21 the dialog keeps the platform shadow.
+            if (theme.elevation > 0f && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP_MR1) w.setElevation(theme.elevation)
         }
         dialog.setOnShowListener { b.openListener?.onOpen() }
         dialog.setOnDismissListener { b.closeListener?.onClose() }

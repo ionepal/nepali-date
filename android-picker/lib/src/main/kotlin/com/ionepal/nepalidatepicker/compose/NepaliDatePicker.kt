@@ -423,7 +423,9 @@ private fun DayCell(
         Box(modifier)
         return
     }
-    val circle = minOf(cellHeight(style), 48.dp) - 6.dp
+    // With an AD day number in the top-right corner the circle is smaller, so the ring of today and the selection
+    // circle do not run through that number.
+    val circle = if (cell.adText != null) minOf(cellHeight(style), 48.dp) * 0.62f else minOf(cellHeight(style), 48.dp) - 6.dp
     val decoration = cell.decoration
     val decoText = decoration?.textColor
     val decoDot = decoration?.dotColor
@@ -485,7 +487,7 @@ private fun DayCell(
             Text(
                 text = ad,
                 modifier = Modifier.align(Alignment.TopEnd).padding(top = 2.dp, end = 3.dp),
-                color = if (cell.isSelected) colors.onPrimary else colors.mutedText,
+                color = colors.mutedText, // drawn outside the selection circle
                 fontSize = style.fontSize * 0.55f,
                 fontFamily = style.fontFamily,
             )

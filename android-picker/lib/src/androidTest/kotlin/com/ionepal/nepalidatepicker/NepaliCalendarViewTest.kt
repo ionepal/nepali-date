@@ -8,8 +8,8 @@ import android.graphics.Color
 import android.view.KeyEvent
 import android.view.View
 import androidx.activity.ComponentActivity
-import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import androidx.core.view.accessibility.AccessibilityNodeProviderCompat
 import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions.click
@@ -50,13 +50,18 @@ class NepaliCalendarViewTest {
         }
     }
 
+    // The compat provider of the grid's ExploreByTouchHelper (the one TalkBack reaches through the platform
+    // provider). ViewCompat.getAccessibilityNodeProvider() only wraps the platform object and returns null nodes.
+    private fun provider(view: NepaliCalendarView): AccessibilityNodeProviderCompat? =
+        view.grid.accessibilityHelper.getAccessibilityNodeProvider(view.grid)
+
     private fun indexOf(view: NepaliCalendarView, date: NepaliDate): Int =
         view.grid.dayCells.indexOfFirst { it.visible && it.date == date }
 
     @Test
     fun everyDayHasAnAccessibleNameAndCanBeClickedByTalkBack() = launch { scenario, view ->
         scenario.onActivity {
-            val provider = ViewCompat.getAccessibilityNodeProvider(view.grid)
+            val provider = provider(view)
             assertNotNull(provider)
             val index = indexOf(view, baisakh1)
             val node = provider!!.createAccessibilityNodeInfo(index)!!
@@ -102,7 +107,7 @@ class NepaliCalendarViewTest {
         it.dateFilter = DateFilter { d -> d.day == 20 }
     }) { scenario, view ->
         scenario.onActivity {
-            val provider = ViewCompat.getAccessibilityNodeProvider(view.grid)!!
+            val provider = provider(view)!!
             assertFalse(provider.createAccessibilityNodeInfo(indexOf(view, baisakh1))!!.isEnabled)
             assertFalse(provider.createAccessibilityNodeInfo(indexOf(view, NepaliDate.of(2082, 1, 20)))!!.isEnabled)
             provider.performAction(indexOf(view, NepaliDate.of(2082, 1, 20)), AccessibilityNodeInfoCompat.ACTION_CLICK, null)

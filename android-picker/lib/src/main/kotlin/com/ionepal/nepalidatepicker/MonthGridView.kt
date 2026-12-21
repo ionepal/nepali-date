@@ -160,7 +160,13 @@ internal class MonthGridView(context: Context) : View(context) {
             cellBounds(i, cellRect)
             val cx = cellRect.centerX()
             val cy = cellRect.centerY()
-            val r = min(cellRect.width(), cellRect.height()) / 2f - 2f * density
+            // With an AD day number in the top-right corner the circle is smaller, so the ring of today and the
+            // selection circle do not run through that number.
+            val r = if (c.adText != null) {
+                min(cellRect.width(), cellRect.height()) * 0.34f
+            } else {
+                min(cellRect.width(), cellRect.height()) / 2f - 2f * density
+            }
             if (r <= 0f) continue
 
             fillPaint.color = t.rangeColor
@@ -204,7 +210,7 @@ internal class MonthGridView(context: Context) : View(context) {
                 smallPaint.typeface = regular
                 smallPaint.textAlign = Paint.Align.RIGHT
                 smallPaint.textSize = t.fontSize * 0.55f
-                smallPaint.color = if (c.isSelected) t.onPrimaryColor else t.mutedTextColor
+                smallPaint.color = t.mutedTextColor // drawn outside the selection circle
                 canvas.drawText(ad, cellRect.right - 3f * density, cellRect.top + smallPaint.textSize + 2f * density, smallPaint)
             }
 

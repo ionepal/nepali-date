@@ -84,6 +84,8 @@ internal object ThemeColors {
     fun muted(c: Context): Int =
         resolve(c, arrayOf("colorOnSurfaceVariant"), intArrayOf(android.R.attr.textColorSecondary), FALLBACK_MUTED)
 
+    // android.R.attr.colorError is API 26; on older versions the theme has no value for it and the fallback is used.
+    @SuppressLint("InlinedApi")
     fun weekend(c: Context): Int =
         resolve(c, arrayOf("colorError"), intArrayOf(android.R.attr.colorError), FALLBACK_WEEKEND)
 
