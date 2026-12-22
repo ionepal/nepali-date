@@ -156,9 +156,18 @@ jobs:
     permissions: { contents: read, id-token: write }
     steps:
       - uses: actions/checkout@v4
+      # pub.dev accepts uploads from GitHub only for a pushed tag matching v{{version}} (set per package on pub.dev).
       - uses: dart-lang/setup-dart@v1
-      - run: dart pub publish --force
-        working-directory: dart
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable }
+      - name: Publish ionepal_nepali_date, then the Flutter picker (skipping versions already on pub.dev)
+        run: |
+          set -e
+          for dir in dart flutter-picker; do
+            NAME=$(sed -n 's/^name: *//p' $dir/pubspec.yaml); VER=$(sed -n 's/^version: *//p' $dir/pubspec.yaml)
+            if curl -sf "https://pub.dev/api/packages/$NAME/versions/$VER" >/dev/null; then echo "$NAME $VER is already on pub.dev, skipped"; continue; fi
+            if [ $dir = dart ]; then (cd $dir && dart pub publish --force); else (cd $dir && flutter pub get && flutter pub publish --force); fi
+          done
 
   pypi:
     needs: [ci, versions]

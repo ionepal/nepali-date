@@ -19,11 +19,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  # Local development uses the sibling package (the analyzer warns that a publishable package can't
-  # have a path dependency; that is expected here). The published package depends on
-  # `ionepal_nepali_date: ^1.0.0` instead; CI/publishing swaps this line before `flutter pub publish`.
-  ionepal_nepali_date:
-    path: ../dart
+  ionepal_nepali_date: ^1.0.0
 
 dev_dependencies:
   flutter_test:

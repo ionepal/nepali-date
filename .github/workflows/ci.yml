@@ -173,9 +173,12 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+      # Test against this commit's Dart package, not the copy on pub.dev (the override file is not published).
+      - run: printf 'dependency_overrides:\n  ionepal_nepali_date:\n    path: ../dart\n' > pubspec_overrides.yaml
+        working-directory: flutter-picker
       - run: flutter pub get
         working-directory: flutter-picker
-      - run: dart analyze --no-fatal-warnings lib test   # the ../dart path dependency is a known warning
+      - run: dart analyze lib test
         working-directory: flutter-picker
       - run: flutter test
         working-directory: flutter-picker
