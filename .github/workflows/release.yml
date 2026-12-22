@@ -87,11 +87,14 @@ jobs:
           ls nupkg
       - name: Push to nuget.org (the core first, so the pickers' dependency exists)
         run: |
-          dotnet nuget push nupkg/IoNepal.NepaliDate.1*.nupkg --api-key "${{ secrets.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
-          dotnet nuget push "nupkg/IoNepal.NepaliDate.WinForms.*.nupkg" --api-key "${{ secrets.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
-          dotnet nuget push "nupkg/IoNepal.NepaliDate.Wpf.*.nupkg" --api-key "${{ secrets.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
-          dotnet nuget push "nupkg/IoNepal.NepaliDate.Blazor.*.nupkg" --api-key "${{ secrets.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
-          dotnet nuget push "nupkg/IoNepal.NepaliDate.Maui.*.nupkg" --api-key "${{ secrets.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+          set -e
+          ls nupkg
+          for id in IoNepal.NepaliDate IoNepal.NepaliDate.WinForms IoNepal.NepaliDate.Wpf IoNepal.NepaliDate.Blazor IoNepal.NepaliDate.Maui; do
+            f=$(ls nupkg/$id.[0-9]*.nupkg)
+            echo "== $f"
+            dotnet nuget push "$f" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+          done
+        env: { NUGET_API_KEY: "${{ secrets.NUGET_API_KEY }}" }
 
   maven:
     needs: [ci, versions]
