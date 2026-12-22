@@ -298,6 +298,8 @@ jobs:
         run: |
           set -o pipefail
           M="mysql -h 127.0.0.1 -uroot -ppw ionepal"
+          # The MySQL image restarts once after its first set-up, so wait for 3 good answers in a row.
+          ok=0; for i in $(seq 1 60); do if $M -e "SELECT 1" >/dev/null 2>&1; then ok=$((ok+1)); [ $ok -ge 3 ] && break; else ok=0; fi; sleep 2; done
           { mysql --version; $M -e "SELECT VERSION()"; $M < sql/mysql/install.sql && $M < sql/mysql/install.sql && $M < sql/tests/mysql_test.sql; } 2>&1 | tee mysql-out.txt
       - name: Show the end of the output on the run page
         if: failure()
