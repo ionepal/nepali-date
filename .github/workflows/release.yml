@@ -2,10 +2,22 @@
 # Nothing is published unless the full CI passes first. Tokens live in the repository's secrets
 # (Settings -> Secrets and variables -> Actions); see PUBLISHING.md. Every version number in the packages
 # must equal the tag: the "versions" job checks it.
+# To publish to some registries only (while the others are being set up): Actions -> Release -> Run workflow,
+# give the version and a comma list of targets (npm,nuget,maven,pub-dev,pypi,crates-io,packagist). A later full
+# release of the same version skips whatever is already published.
 name: Release
 on:
   push:
     tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to publish (must equal every package's version), e.g. 1.0.0"
+        required: true
+      targets:
+        description: "Comma list without spaces: npm,nuget,maven,pub-dev,pypi,crates-io,packagist"
+        required: true
+        default: "npm,nuget,maven"
 
 permissions:
   contents: read
@@ -23,22 +35,38 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
-      - run: node tools/check-versions.mjs "${GITHUB_REF_NAME#v}"
+      - run: |
+          V="${{ inputs.version }}"; [ -n "$V" ] || V="${GITHUB_REF_NAME#v}"
+          node tools/check-versions.mjs "${V#v}"
 
   npm:
     needs: [ci, versions]
+    if: github.event_name == 'push' || contains(format(',{0},', inputs.targets), ',npm,')
     runs-on: ubuntu-latest
     permissions: { contents: read, id-token: write }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "22", registry-url: "https://registry.npmjs.org" }
-      - run: npm publish --access public --provenance
-        working-directory: js
+      - name: Build the Angular package (Angular 17 workspace, partial compilation, works on 17-20)
+        run: |
+          node prepare.mjs
+          npm ci
+          npx ng build ngx-nepali-date-picker
+        working-directory: angular-picker/ci
+      - name: Publish the core, the web picker and the Angular picker (in that order)
+        run: |
+          set -e
+          for dir in js web-picker angular-picker/ci/dist/ngx-nepali-date-picker; do
+            NAME=$(node -p "require('./$dir/package.json').name"); VER=$(node -p "require('./$dir/package.json').version")
+            if npm view "$NAME@$VER" version >/dev/null 2>&1; then echo "$NAME@$VER is already on npm, skipped"; continue; fi
+            (cd "$dir" && npm publish --access public --provenance)
+          done
         env: { NODE_AUTH_TOKEN: "${{ secrets.NPM_TOKEN }}" }
 
   nuget:
     needs: [ci, versions]
+    if: github.event_name == 'push' || contains(format(',{0},', inputs.targets), ',nuget,')
     # Windows: the WinForms and WPF packages can only be built there.
     runs-on: windows-latest
     defaults:
@@ -48,12 +76,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: "8.0.x\n10.0.x" }
-      - name: Pack IoNepal.NepaliDate and its WinForms, WPF and Blazor pickers
+      - run: dotnet workload install maui
+      - name: Pack IoNepal.NepaliDate and its WinForms, WPF, Blazor and MAUI pickers
         run: |
           dotnet pack dotnet/src/IoNepal.NepaliDate -c Release -o nupkg
           dotnet pack dotnet-desktop/src/IoNepal.NepaliDate.WinForms -c Release -o nupkg
           dotnet pack dotnet-desktop/src/IoNepal.NepaliDate.Wpf -c Release -o nupkg
           dotnet pack dotnet-blazor/src/IoNepal.NepaliDate.Blazor -c Release -o nupkg
+          dotnet pack dotnet-maui/src/IoNepal.NepaliDate.Maui -c Release -o nupkg
           ls nupkg
       - name: Push to nuget.org (the core first, so the pickers' dependency exists)
         run: |
@@ -61,31 +91,61 @@ jobs:
           dotnet nuget push "nupkg/IoNepal.NepaliDate.WinForms.*.nupkg" --api-key "${{ secrets.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
           dotnet nuget push "nupkg/IoNepal.NepaliDate.Wpf.*.nupkg" --api-key "${{ secrets.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
           dotnet nuget push "nupkg/IoNepal.NepaliDate.Blazor.*.nupkg" --api-key "${{ secrets.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+          dotnet nuget push "nupkg/IoNepal.NepaliDate.Maui.*.nupkg" --api-key "${{ secrets.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
 
   maven:
     needs: [ci, versions]
+    if: github.event_name == 'push' || contains(format(',{0},', inputs.targets), ',maven,')
     runs-on: ubuntu-latest
+    env:
+      SIGNING_KEY: "${{ secrets.MAVEN_SIGNING_KEY }}"
+      SIGNING_PASSWORD: "${{ secrets.MAVEN_SIGNING_PASSWORD }}"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "17" }
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: "8.10" }
-      - name: Build, sign and stage
-        run: gradle publish
+        with: { gradle-version: "8.10.2" }
+      - name: Build, sign and stage the Java library (com.ionepal:nepali-date)
+        run: gradle --stacktrace publish
         working-directory: java
-        env:
-          SIGNING_KEY: "${{ secrets.MAVEN_SIGNING_KEY }}"
-          SIGNING_PASSWORD: "${{ secrets.MAVEN_SIGNING_PASSWORD }}"
-      - name: Upload the bundle to Maven Central
-        working-directory: java
+      - name: Build, sign and stage the Android picker (com.ionepal:nepali-date-picker)
+        run: gradle --stacktrace :lib:publishReleasePublicationToStagingRepository
+        working-directory: android-picker
+      - name: Upload to Maven Central and wait until each is published
         run: |
-          cd build/staging-deploy && zip -r ../bundle.zip . && cd ..
-          curl --fail -u "${{ secrets.MAVEN_CENTRAL_USERNAME }}:${{ secrets.MAVEN_CENTRAL_TOKEN }}" \
-            -F "bundle=@bundle.zip" "https://central.sonatype.com/api/v1/publisher/upload?publishingType=AUTOMATIC"
+          set -e
+          AUTH=$(printf '%s:%s' "$CENTRAL_USER" "$CENTRAL_TOKEN" | base64 -w0)
+          publish() {  # $1 = staging folder, $2 = artifactId
+            VER=$(basename "$(ls -d "$1/com/ionepal/$2"/*/ | head -1)")
+            find "$1" -name 'maven-metadata.xml*' -delete   # Central builds its own metadata
+            if curl -sf -o /dev/null "https://repo1.maven.org/maven2/com/ionepal/$2/$VER/$2-$VER.pom"; then echo "$2 $VER is already on Maven Central, skipped"; return; fi
+            (cd "$1" && rm -f ../$2-bundle.zip && zip -qr ../$2-bundle.zip .)
+            ID=$(curl --fail-with-body -s -H "Authorization: Bearer $AUTH" -F "bundle=@$1/../$2-bundle.zip" \
+              "https://central.sonatype.com/api/v1/publisher/upload?publishingType=AUTOMATIC&name=$2-$VER")
+            echo "$2 $VER uploaded, deployment $ID"
+            for i in $(seq 1 90); do
+              ST=$(curl --fail-with-body -s -X POST -H "Authorization: Bearer $AUTH" "https://central.sonatype.com/api/v1/publisher/status?id=$ID")
+              STATE=$(echo "$ST" | jq -r .deploymentState)
+              echo "  $STATE"
+              case "$STATE" in
+                PUBLISHED) return ;;
+                PUBLISHING) echo "$2 passed validation and is being published (appears on Maven Central within about 30 minutes)"; return ;;
+                FAILED) echo "$ST" | jq .; exit 1 ;;
+              esac
+              sleep 20
+            done
+            echo "Maven Central did not finish validating $2 in 30 minutes; check central.sonatype.com -> Deployments"; exit 1
+          }
+          publish java/build/staging-deploy nepali-date
+          publish android-picker/lib/build/staging-deploy nepali-date-picker
+        env:
+          CENTRAL_USER: "${{ secrets.MAVEN_CENTRAL_USERNAME }}"
+          CENTRAL_TOKEN: "${{ secrets.MAVEN_CENTRAL_TOKEN }}"
 
   pub-dev:
     needs: [ci, versions]
+    if: github.event_name == 'push' || contains(format(',{0},', inputs.targets), ',pub-dev,')
     runs-on: ubuntu-latest
     permissions: { contents: read, id-token: write }
     steps:
@@ -96,6 +156,7 @@ jobs:
 
   pypi:
     needs: [ci, versions]
+    if: github.event_name == 'push' || contains(format(',{0},', inputs.targets), ',pypi,')
     runs-on: ubuntu-latest
     environment: pypi
     permissions: { contents: read, id-token: write }
@@ -110,6 +171,7 @@ jobs:
 
   crates-io:
     needs: [ci, versions]
+    if: github.event_name == 'push' || contains(format(',{0},', inputs.targets), ',crates-io,')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -121,6 +183,7 @@ jobs:
   # github.com/ionepal/nepali-date-php and tagged there; Packagist picks the tag up by itself.
   packagist:
     needs: [ci, versions]
+    if: github.event_name == 'push' || contains(format(',{0},', inputs.targets), ',packagist,')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -136,6 +199,7 @@ jobs:
   # The SQL scripts are attached to the GitHub release.
   github-release:
     needs: [ci, apple, versions]
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
