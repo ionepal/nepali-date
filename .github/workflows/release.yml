@@ -208,7 +208,8 @@ jobs:
       - run: |
           git subtree split --prefix=php -b php-split
           git push git@github.com:ionepal/nepali-date-php.git php-split:main --force
-          git push git@github.com:ionepal/nepali-date-php.git "php-split:refs/tags/${GITHUB_REF_NAME}"
+          V="${{ inputs.version }}"; [ -n "$V" ] || V="${GITHUB_REF_NAME#v}"
+          git push git@github.com:ionepal/nepali-date-php.git "php-split:refs/tags/v${V#v}"
 
   # Swift Package Manager uses this repository's own tag (v1.2.3). Go needs a tag with the module folder.
   # The SQL scripts are attached to the GitHub release.
