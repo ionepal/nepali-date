@@ -1,3 +1,8 @@
+## 1.0.1
+
+- Pictures, a shorter README beginning and a clearer description; a live demo at https://ionepal.com/nepali-date-picker.
+- No change to any date, function or setting.
+
 ## 1.0.0
 
 - First release: `NepaliCalendarPicker` (inline, single date or range, quick month and year navigation,

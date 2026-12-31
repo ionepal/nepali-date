@@ -8,13 +8,13 @@ ionepal Nepali Date — free to use; modified copies may not be published (see L
 ## Install
 
 **Xcode:** File → Add Package Dependencies… → enter `https://github.com/ionepal/nepali-date` → choose
-"Up to Next Major Version" from `1.0.0` → add the `IoNepalNepaliDate` library to your target.
+"Up to Next Major Version" from `1.0.1` → add the `IoNepalNepaliDate` library to your target.
 
 **Package.swift:**
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/ionepal/nepali-date", from: "1.0.0"),
+    .package(url: "https://github.com/ionepal/nepali-date", from: "1.0.1"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [

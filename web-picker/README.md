@@ -1,4 +1,24 @@
-# ionepal Nepali Date Picker (Web Component)
+# Nepali date picker for the web (React, Vue, HTML)
+
+[![Nepali date picker for the web: Bikram Sambat calendar with Nepali digits, and a dark date range with AD dates](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/picker-web.png)](https://ionepal.com/nepali-date-picker)
+
+[![Choosing a Nepali date in the popup calendar](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/choose-a-date.gif)](https://ionepal.com/nepali-date-picker)
+
+```sh
+npm install @ionepal/nepali-date-picker @ionepal/nepali-date
+```
+
+```html
+<nepali-date-picker id="dob" popup language="en" show-ad-dates></nepali-date-picker>
+<script type="module">
+  import '@ionepal/nepali-date-picker';
+  dob.addEventListener('change', (e) => console.log(e.detail.iso, e.detail.ad)); // "2083-01-15", { year: 2026, month: 4, day: 28 }
+</script>
+```
+
+**[Try it live](https://ionepal.com/nepali-date-picker)** · [All languages and pickers](https://github.com/ionepal/nepali-date) · [Report a problem](https://github.com/ionepal/nepali-date/issues)
+
+Using this in your bank or app? Tell us: info@ionepal.com
 
 `<nepali-date-picker>`: a Bikram Sambat date picker for any web page, built on the official
 [`@ionepal/nepali-date`](https://www.npmjs.com/package/@ionepal/nepali-date) library by **Jyotis Patro**

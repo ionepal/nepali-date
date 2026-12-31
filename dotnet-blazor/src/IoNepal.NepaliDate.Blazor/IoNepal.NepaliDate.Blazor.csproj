@@ -17,18 +17,21 @@
     <StaticWebAssetBasePath>_content/IoNepal.NepaliDate.Blazor</StaticWebAssetBasePath>
 
     <PackageId>IoNepal.NepaliDate.Blazor</PackageId>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
+    <Title>Nepali Date Picker for Blazor (Bikram Sambat calendar)</Title>
     <Authors>Jyotis Patro</Authors>
     <Company>Three Sixty Media House Pvt. Ltd.</Company>
     <Product>ionepal Nepali Date</Product>
     <Copyright>Copyright (c) 2026 Three Sixty Media House Pvt. Ltd. (Jyotis Patro, ionepal.com)</Copyright>
-    <Description>Bikram Sambat (Nepali) date pickers for Blazor by Jyotis Patro (ionepal.com): NepaliCalendar (inline), NepaliDatePicker (input field + popup, works in EditForm with validation) and NepaliDateRangePicker. Single date or range, English/Nepali/Hindi, Devanagari digits, limits, disabled days, holiday decorations, light/dark/auto themes with --np-* CSS variables, keyboard, screen readers. Blazor Server, WebAssembly and .NET 8+ Web Apps. Built on IoNepal.NepaliDate.</Description>
-    <PackageTags>nepali;nepal;bikram-sambat;bs;date-picker;datepicker;calendar;blazor;razor;patro;ionepal</PackageTags>
-    <PackageProjectUrl>https://ionepal.com/for-banks</PackageProjectUrl>
+    <Description>Nepali date picker (Bikram Sambat calendar) for Blazor Server, WebAssembly and Web Apps: NepaliDatePicker (field with popup, EditForm validation), NepaliDateRangePicker and NepaliCalendar (inline). AD dates, English, Nepali and Hindi, light and dark, limits, holidays, keyboard, screen readers. .NET 8 and .NET 10. By Jyotis Patro (ionepal.com).</Description>
+    <PackageTags>nepali-date-picker;nepali-datepicker;nepali-calendar;nepali-date;nepali;nepal;bikram-sambat;bs;miti;date-picker;datepicker;calendar;blazor;razor;ionepal</PackageTags>
+    <PackageProjectUrl>https://ionepal.com/nepali-date-picker</PackageProjectUrl>
     <RepositoryUrl>https://github.com/ionepal/nepali-date</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReleaseNotes>https://github.com/ionepal/nepali-date/blob/main/CHANGELOG.md</PackageReleaseNotes>
     <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
   </PropertyGroup>
 
@@ -51,10 +54,11 @@
     <Compile Include="..\..\..\dotnet-desktop\src\PickerCore\*.cs" Link="PickerCore\%(Filename)%(Extension)" />
     <None Include="..\..\LICENSE" Pack="true" PackagePath="\" Visible="false" />
     <None Include="..\..\README.md" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="..\..\..\assets\icon-128.png" Pack="true" PackagePath="icon.png" Visible="false" />
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Development: the library project. Packed, this becomes a dependency on IoNepal.NepaliDate 1.0.0. -->
+    <!-- Development: the library project. Packed, this becomes a dependency on the same version of IoNepal.NepaliDate. -->
     <ProjectReference Include="..\..\..\dotnet\src\IoNepal.NepaliDate\IoNepal.NepaliDate.csproj" />
   </ItemGroup>
 

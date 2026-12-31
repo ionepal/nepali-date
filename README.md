@@ -1,4 +1,20 @@
-# ionepal Nepali Date
+# Nepali Date: date pickers and BS to AD converter for every language
+
+[![Nepali date pickers for web, Flutter, WPF and Blazor](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/overview.png)](https://ionepal.com/nepali-date-picker)
+
+[![Choosing a Nepali date in the popup calendar](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/choose-a-date.gif)](https://ionepal.com/nepali-date-picker)
+
+Bikram Sambat (Nepali) dates for .NET, JavaScript, Flutter, Java, Kotlin, Python, PHP, Swift, Go, Rust and SQL.
+
+| | |
+|---|---|
+| ![BS to AD date converter](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/function-converter.png) | ![Nepal fiscal year and quarters](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/function-fiscal.png) |
+| ![Age in Nepali years, months and days](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/function-age.png) | ![Monthly due dates in Nepali months](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/function-dues.png) |
+| ![Nepali date in English, Nepali and Hindi](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/function-languages.png) | ![Nepali year calendar for BS 2083](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/function-year.png) |
+
+**[Try it live](https://ionepal.com/nepali-date-picker)** · [All languages and pickers](https://github.com/ionepal/nepali-date) · [Report a problem](https://github.com/ionepal/nepali-date/issues)
+
+Using this in your bank or app? Tell us: info@ionepal.com
 
 Official Bikram Sambat (Nepali) date libraries by **Jyotis Patro** ([ionepal.com](https://ionepal.com/for-banks)),
 the same calendar as the Jyotis Patro website, API and widget, in every major language.
@@ -15,8 +31,8 @@ the same calendar as the Jyotis Patro website, API and widget, in every major la
 
 | Language | Install | Folder |
 |---|---|---|
-| .NET / C# (Visual Studio; .NET Framework 4.6.2+ and .NET Core/5–10) | `dotnet add package IoNepal.NepaliDate` | [dotnet](dotnet) |
-| Java / Kotlin (Android Studio) | `implementation("com.ionepal:nepali-date:1.0.0")` | [java](java) |
+| .NET / C# (Visual Studio; .NET Framework 4.6.2+ and .NET Core 3 to .NET 10) | `dotnet add package IoNepal.NepaliDate` | [dotnet](dotnet) |
+| Java / Kotlin (Android Studio) | `implementation("com.ionepal:nepali-date:1.0.1")` | [java](java) |
 | Dart / Flutter | `flutter pub add ionepal_nepali_date` | [dart](dart) |
 | Swift (iOS, Xcode) | Swift Package: `https://github.com/ionepal/nepali-date` | [swift](swift) |
 | JavaScript / TypeScript | `npm install @ionepal/nepali-date` | [js](js) |
@@ -37,7 +53,7 @@ design is in [PICKER-SPEC.md](PICKER-SPEC.md).
 | Any web page, React, Vue (Web Component) | `npm install @ionepal/nepali-date-picker` | [web-picker](web-picker) |
 | Angular 17–20 | `npm install @ionepal/ngx-nepali-date-picker` | [angular-picker](angular-picker) |
 | Flutter (Android, iOS, web, desktop) | `flutter pub add ionepal_nepali_date_picker` | [flutter-picker](flutter-picker) |
-| Android (Views and Jetpack Compose) | `implementation("com.ionepal:nepali-date-picker:1.0.0")` | [android-picker](android-picker) |
+| Android (Views and Jetpack Compose) | `implementation("com.ionepal:nepali-date-picker:1.0.1")` | [android-picker](android-picker) |
 | iOS / macOS (SwiftUI and UIKit) | Swift Package product `IoNepalNepaliDatePicker` | [swift](swift/PICKER-README.md) |
 | Windows Forms (.NET Framework 4.7.2+, .NET 8+) | `dotnet add package IoNepal.NepaliDate.WinForms` | [dotnet-desktop](dotnet-desktop) |
 | WPF (.NET Framework 4.7.2+, .NET 8+) | `dotnet add package IoNepal.NepaliDate.Wpf` | [dotnet-desktop](dotnet-desktop) |

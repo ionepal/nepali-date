@@ -1,14 +1,14 @@
 [package]
 name = "ionepal-nepali-date"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 rust-version = "1.60"
-description = "Bikram Sambat (Nepali) dates BS 1000-5001 by Jyotis Patro, following the Surya-Dhruva 1.0 calendar standard: conversion, date arithmetic, Nepal fiscal year, month grids and formatting in English, Nepali and Hindi."
+description = "Nepali date converter (BS to AD, AD to BS) and Nepali calendar library for Rust: Bikram Sambat 1000-5001, date arithmetic, age, Nepal fiscal year, month grids, formatting in English, Nepali and Hindi. No dependencies. By Jyotis Patro (ionepal.com)."
 license-file = "LICENSE"
 readme = "README.md"
-homepage = "https://ionepal.com/for-banks"
+homepage = "https://ionepal.com/nepali-date-picker"
 repository = "https://github.com/ionepal/nepali-date"
-keywords = ["nepali", "calendar", "bikram-sambat", "date", "nepal"]
+keywords = ["nepali", "nepali-date", "nepali-calendar", "bikram-sambat", "date-converter"]
 categories = ["date-and-time"]
 include = ["src/**/*.rs", "Cargo.toml", "README.md", "LICENSE"]
 

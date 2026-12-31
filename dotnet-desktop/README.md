@@ -1,5 +1,24 @@
 <!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
-# IoNepal.NepaliDate.WinForms and IoNepal.NepaliDate.Wpf
+# Nepali date picker for WinForms and WPF
+
+[![Nepali date picker for Windows Forms: Bikram Sambat calendar with Nepali digits, and a dark date range with AD dates](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/picker-winforms.png)](https://ionepal.com/nepali-date-picker)
+
+[![Nepali date picker for WPF: Bikram Sambat calendar with Nepali digits, and a dark date range with AD dates](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/picker-wpf.png)](https://ionepal.com/nepali-date-picker)
+
+```sh
+dotnet add package IoNepal.NepaliDate.WinForms   # Windows Forms
+dotnet add package IoNepal.NepaliDate.Wpf        # WPF
+```
+
+```csharp
+var dob = new NepaliDatePicker { Language = "en", ShowAdDates = true };
+dob.ValueChanged += (s, e) => Console.WriteLine($"{dob.Value} = {dob.ValueAd:yyyy-MM-dd}");   // 2083-01-15 = 2026-04-28
+Controls.Add(dob);
+```
+
+**[Try it live](https://ionepal.com/nepali-date-picker)** · [All languages and pickers](https://github.com/ionepal/nepali-date) · [Report a problem](https://github.com/ionepal/nepali-date/issues)
+
+Using this in your bank or app? Tell us: info@ionepal.com
 
 Official Bikram Sambat (Nepali) date pickers for Windows desktop programs, by **Jyotis Patro**
 ([ionepal.com](https://ionepal.com/for-banks)). Built on [IoNepal.NepaliDate](https://www.nuget.org/packages/IoNepal.NepaliDate),
@@ -9,8 +28,8 @@ desktop program look and behave alike.
 
 | Package | Controls | Targets |
 |---|---|---|
-| `IoNepal.NepaliDate.WinForms` | `NepaliMonthCalendar` (inline, owner-drawn) and `NepaliDatePicker` (drop-down field like `DateTimePicker`) | .NET Framework 4.7.2–4.8.1, .NET 8+ (`net8.0-windows`) |
-| `IoNepal.NepaliDate.Wpf` | `NepaliCalendar` (inline) and `NepaliDatePicker` (TextBox + Popup), lookless controls with a default template | .NET Framework 4.7.2–4.8.1, .NET 8+ (`net8.0-windows`) |
+| `IoNepal.NepaliDate.WinForms` | `NepaliMonthCalendar` (inline, owner-drawn) and `NepaliDatePicker` (drop-down field like `DateTimePicker`) | .NET Framework 4.7.2–4.8.1, .NET 8+ (`net8.0-windows`, `net10.0-windows`) |
+| `IoNepal.NepaliDate.Wpf` | `NepaliCalendar` (inline) and `NepaliDatePicker` (TextBox + Popup), lookless controls with a default template | .NET Framework 4.7.2–4.8.1, .NET 8+ (`net8.0-windows`, `net10.0-windows`) |
 
 Both depend only on `IoNepal.NepaliDate` (installed automatically). Nothing is fetched from the network and no fonts
 are bundled: Devanagari text uses the Windows system fonts (Segoe UI with Nirmala UI).
@@ -236,7 +255,7 @@ CI (GitHub Actions, `runs-on: windows-latest`, from the repository root):
 - run: dotnet pack libraries/dotnet-desktop/src/IoNepal.NepaliDate.Wpf -c Release -o artifacts
 ```
 
-The packages reference the library project while developing; packed, they depend on `IoNepal.NepaliDate` 1.0.0.
+The packages reference the library project while developing; packed, they depend on `IoNepal.NepaliDate` 1.0.1.
 
 ## Licence
 

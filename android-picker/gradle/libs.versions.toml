@@ -13,7 +13,7 @@ androidxTestExtJunit = "1.2.1"
 androidxTestRunner = "1.6.2"
 androidxTestCore = "1.6.1"
 espresso = "3.6.1"
-ionepalNepaliDate = "1.0.0"
+ionepalNepaliDate = "1.0.1"
 
 [libraries]
 ionepal-nepali-date = { module = "com.ionepal:nepali-date", version.ref = "ionepalNepaliDate" }

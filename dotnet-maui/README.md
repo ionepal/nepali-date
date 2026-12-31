@@ -1,5 +1,17 @@
 <!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
-# IoNepal.NepaliDate.Maui
+# Nepali date picker for .NET MAUI
+
+[![ionepal Nepali date pickers](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/overview.png)](https://ionepal.com/nepali-date-picker)
+
+*The ionepal pickers on web, Flutter, WPF and Blazor. This package follows the same design.*
+
+```sh
+dotnet add package IoNepal.NepaliDate.Maui
+```
+
+**[Try it live](https://ionepal.com/nepali-date-picker)** · [All languages and pickers](https://github.com/ionepal/nepali-date) · [Report a problem](https://github.com/ionepal/nepali-date/issues)
+
+Using this in your bank or app? Tell us: info@ionepal.com
 
 Official Bikram Sambat (Nepali) date pickers for **.NET MAUI** (Android, iOS, Mac Catalyst, Windows), by
 **Jyotis Patro** ([ionepal.com](https://ionepal.com/for-banks)). Built on

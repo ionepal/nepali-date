@@ -14,8 +14,8 @@
     "@angular/forms": "^20.3.0",
     "@angular/platform-browser": "^20.3.0",
     "@angular/platform-browser-dynamic": "^20.3.0",
-    "@ionepal/nepali-date": "file:vendor/ionepal-nepali-date-1.0.0.tgz",
-    "@ionepal/nepali-date-picker": "file:vendor/ionepal-nepali-date-picker-1.0.0.tgz",
+    "@ionepal/nepali-date": "file:vendor/ionepal-nepali-date-1.0.1.tgz",
+    "@ionepal/nepali-date-picker": "file:vendor/ionepal-nepali-date-picker-1.0.1.tgz",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"

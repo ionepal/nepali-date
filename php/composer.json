@@ -1,10 +1,10 @@
 {
     "name": "ionepal/nepali-date",
-    "description": "Official Bikram Sambat (Nepali) date library by Jyotis Patro: BS 1000-5001 under the Surya-Dhruva 1.0 calendar standard. Date arithmetic, fiscal year, formatting in English, Nepali and Hindi.",
+    "description": "Nepali date converter (BS to AD, AD to BS) and Nepali calendar library for PHP (Laravel, Symfony, WordPress): Bikram Sambat 1000-5001, date arithmetic, age, Nepal fiscal year, month grids, formatting in English, Nepali and Hindi. No dependencies. By Jyotis Patro (ionepal.com).",
     "type": "library",
     "license": "proprietary",
-    "keywords": ["nepali", "bikram sambat", "bs", "nepali date", "nepali calendar", "patro", "date converter", "fiscal year", "nepal"],
-    "homepage": "https://ionepal.com/for-banks",
+    "keywords": ["nepali-date", "nepali date", "nepali-calendar", "nepali calendar", "bikram-sambat", "bikram sambat", "bs-to-ad", "ad-to-bs", "date-converter", "miti", "nepali", "nepal", "patro", "fiscal year", "ionepal"],
+    "homepage": "https://ionepal.com/nepali-date-picker",
     "authors": [
         {
             "name": "Jyotis Patro",

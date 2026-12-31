@@ -2,7 +2,7 @@
 //
 // How the core library is found
 // -----------------------------
-// :lib declares the published coordinate `com.ionepal:nepali-date:1.0.0` (gradle/libs.versions.toml), so the
+// :lib declares the published coordinate `com.ionepal:nepali-date:1.0.1` (gradle/libs.versions.toml), so the
 // POM and Gradle module metadata of `com.ionepal:nepali-date-picker` always name that artifact.
 //
 // During development (and on CI, where this folder sits next to ../java) the Java library is built from source

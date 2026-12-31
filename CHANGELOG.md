@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- .NET 10 builds of IoNepal.NepaliDate, WinForms and WPF (.NET 8, .NET Standard and .NET Framework builds stay).
+- Pictures, a package icon, shorter README beginnings and clearer descriptions; a live demo at https://ionepal.com/nepali-date-picker.
+- No change to any date, function or setting.
+
 ## 1.0.0
 
 First official release of the ionepal Nepali Date libraries for .NET, Java/Kotlin, Dart/Flutter, Swift,

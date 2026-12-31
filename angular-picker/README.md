@@ -1,4 +1,19 @@
-# ionepal Nepali Date Picker for Angular
+# Nepali date picker for Angular
+
+[![Nepali date picker for Angular: Bikram Sambat calendar with Nepali digits, and a dark date range with AD dates](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/picker-angular.png)](https://ionepal.com/nepali-date-picker)
+
+```sh
+npm install @ionepal/ngx-nepali-date-picker @ionepal/nepali-date
+```
+
+```html
+<!-- imports: [FormsModule, NpDateInputComponent] -->
+<np-date-input [(ngModel)]="due" language="en" [showAdDates]="true"></np-date-input>
+```
+
+**[Try it live](https://ionepal.com/nepali-date-picker)** · [All languages and pickers](https://github.com/ionepal/nepali-date) · [Report a problem](https://github.com/ionepal/nepali-date/issues)
+
+Using this in your bank or app? Tell us: info@ionepal.com
 
 `@ionepal/ngx-nepali-date-picker`: Bikram Sambat date pickers for **Angular 17–20**, built on the official
 [`@ionepal/nepali-date`](https://www.npmjs.com/package/@ionepal/nepali-date) library by **Jyotis Patro**

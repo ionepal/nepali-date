@@ -1,14 +1,18 @@
 name: ionepal_nepali_date
-description: Bikram Sambat (Nepali) dates for Dart and Flutter, BS 1000-5001. AD/BS conversion, arithmetic, fiscal year, month grids, Nepali and Hindi formatting.
-version: 1.0.0
-homepage: https://ionepal.com/for-banks
+description: Nepali date converter (BS to AD, AD to BS) for Dart and Flutter. Bikram Sambat 1000-5001, date arithmetic, fiscal year, calendar grids, Nepali formatting.
+version: 1.0.1
+homepage: https://ionepal.com/nepali-date-picker
 repository: https://github.com/ionepal/nepali-date
 issue_tracker: https://github.com/ionepal/nepali-date/issues
 topics:
   - nepali
-  - calendar
-  - date
+  - nepali-date
+  - nepali-calendar
   - bikram-sambat
+  - date
+screenshots:
+  - description: "Nepali date library for Dart and Flutter: code and results."
+    path: screenshots/nepali-date-dart.png
 
 environment:
   sdk: ">=3.0.0 <4.0.0"

@@ -3,7 +3,7 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <!-- -p:TestFx=net48 runs the same tests on .NET Framework 4.8 against the library's net472 build. -->
+    <!-- -p:TestFx=net48 runs the same tests on .NET Framework 4.8 against the library's net472 build; -p:TestFx=net10.0 on .NET 10. -->
     <TargetFramework Condition="'$(TestFx)' == ''">net8.0</TargetFramework>
     <TargetFramework Condition="'$(TestFx)' != ''">$(TestFx)</TargetFramework>
     <LangVersion>12</LangVersion>
@@ -16,7 +16,7 @@
 
   <!-- Default: test the net8.0 build of the library. With -p:LibTfm=netstandard2.1 the netstandard2.1 build is
        tested instead (DateOnly and ISpanFormattable checks are left out). -->
-  <PropertyGroup Condition="'$(LibTfm)' == 'netstandard2.1' Or '$(LibTfm)' == 'netstandard2.0' Or '$(TestFx)' != ''">
+  <PropertyGroup Condition="'$(LibTfm)' == 'netstandard2.1' Or '$(LibTfm)' == 'netstandard2.0' Or '$(TestFx)' == 'net48'">
     <DefineConstants>$(DefineConstants);LIB_NETSTANDARD</DefineConstants>
   </PropertyGroup>
 

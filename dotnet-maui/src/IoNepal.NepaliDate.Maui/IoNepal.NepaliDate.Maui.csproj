@@ -25,18 +25,21 @@
     <TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
 
     <PackageId>IoNepal.NepaliDate.Maui</PackageId>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
+    <Title>Nepali Date Picker for .NET MAUI (Bikram Sambat calendar)</Title>
     <Authors>Jyotis Patro</Authors>
     <Company>Three Sixty Media House Pvt. Ltd.</Company>
     <Product>ionepal Nepali Date</Product>
     <Copyright>Copyright (c) 2026 Three Sixty Media House Pvt. Ltd. (Jyotis Patro, ionepal.com)</Copyright>
-    <Description>Bikram Sambat (Nepali) date pickers for .NET MAUI (Android, iOS, Mac Catalyst, Windows) by Jyotis Patro (ionepal.com): NepaliCalendarView (inline) and NepaliDatePicker (field with a calendar popup), NepaliDatePickerDialog, single date or range, English/Nepali/Hindi, Devanagari digits, limits, disabled days, holiday decorations, light/dark/system themes, TalkBack/VoiceOver/Narrator labels, 44-point touch targets, MVVM bindings. Built on IoNepal.NepaliDate.</Description>
-    <PackageTags>nepali;nepal;bikram-sambat;bs;date-picker;datepicker;calendar;maui;android;ios;patro;ionepal</PackageTags>
-    <PackageProjectUrl>https://ionepal.com/for-banks</PackageProjectUrl>
+    <Description>Nepali date picker (Bikram Sambat calendar) for .NET MAUI on Android, iOS, Mac and Windows: NepaliDatePicker (field with popup), NepaliCalendarView (inline) and NepaliDatePickerDialog. Single date or range, AD dates, English, Nepali and Hindi, light and dark, limits, holidays, MVVM binding, screen readers. By Jyotis Patro (ionepal.com).</Description>
+    <PackageTags>nepali-date-picker;nepali-datepicker;nepali-calendar;nepali-date;nepali;nepal;bikram-sambat;bs;miti;date-picker;datepicker;calendar;maui;android;ios;ionepal</PackageTags>
+    <PackageProjectUrl>https://ionepal.com/nepali-date-picker</PackageProjectUrl>
     <RepositoryUrl>https://github.com/ionepal/nepali-date</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReleaseNotes>https://github.com/ionepal/nepali-date/blob/main/CHANGELOG.md</PackageReleaseNotes>
     <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
   </PropertyGroup>
 
@@ -45,6 +48,7 @@
     <Compile Include="..\..\..\dotnet-desktop\src\PickerCore\*.cs" LinkBase="PickerCore" />
     <None Include="..\..\LICENSE" Pack="true" PackagePath="\" Visible="false" />
     <None Include="..\..\README.md" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="..\..\..\assets\icon-128.png" Pack="true" PackagePath="icon.png" Visible="false" />
   </ItemGroup>
 
   <ItemGroup>
@@ -52,7 +56,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Development: the library project. Packed, this becomes a dependency on IoNepal.NepaliDate 1.0.0. -->
+    <!-- Development: the library project. Packed, this becomes a dependency on the same version of IoNepal.NepaliDate. -->
     <ProjectReference Include="..\..\..\dotnet\src\IoNepal.NepaliDate\IoNepal.NepaliDate.csproj" />
   </ItemGroup>
 

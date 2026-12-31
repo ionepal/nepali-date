@@ -5,7 +5,7 @@
     <!-- A plain console test app (no test framework). net48 runs the same tests on .NET Framework 4.8 against the
          net472 builds of the pickers. Usage: PickerTests [folder for rendered PNGs] -->
     <OutputType>Exe</OutputType>
-    <TargetFrameworks>net8.0-windows;net48</TargetFrameworks>
+    <TargetFrameworks>net8.0-windows;net10.0-windows;net48</TargetFrameworks>
     <UseWindowsForms>true</UseWindowsForms>
     <UseWPF>true</UseWPF>
     <LangVersion>12</LangVersion>

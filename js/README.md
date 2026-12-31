@@ -1,4 +1,18 @@
-# @ionepal/nepali-date
+# Nepali date for JavaScript: BS to AD converter and calendar
+
+[![Nepali date for JavaScript: BS to AD conversion, code and results](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/code-js.png)](https://ionepal.com/nepali-date-picker)
+
+```sh
+npm install @ionepal/nepali-date
+```
+
+[![Nepali date functions: BS to AD converter, Nepal fiscal year, age between dates, monthly due dates, three languages and year calendar](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/functions.png)](https://ionepal.com/nepali-date-picker)
+
+**[Try it live](https://ionepal.com/nepali-date-picker)** · [All languages and pickers](https://github.com/ionepal/nepali-date) · [Report a problem](https://github.com/ionepal/nepali-date/issues)
+
+Need a calendar to click? See the ready-made pickers: [web, React, Vue](https://www.npmjs.com/package/@ionepal/nepali-date-picker), [Angular](https://www.npmjs.com/package/@ionepal/ngx-nepali-date-picker).
+
+Using this in your bank or app? Tell us: info@ionepal.com
 
 Official Bikram Sambat (Nepali) date library for JavaScript and TypeScript, by **Jyotis Patro**
 ([ionepal.com](https://ionepal.com/for-banks)). Browser and Node 18+, ES module, no dependencies, types included.

@@ -1,4 +1,18 @@
-# IoNepal.NepaliDate
+# Nepali date for .NET: BS to AD converter and calendar
+
+[![Nepali date for .NET: BS to AD conversion, code and results](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/code-dotnet.png)](https://ionepal.com/nepali-date-picker)
+
+```sh
+dotnet add package IoNepal.NepaliDate
+```
+
+[![Nepali date functions: BS to AD converter, Nepal fiscal year, age between dates, monthly due dates, three languages and year calendar](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/functions.png)](https://ionepal.com/nepali-date-picker)
+
+**[Try it live](https://ionepal.com/nepali-date-picker)** · [All languages and pickers](https://github.com/ionepal/nepali-date) · [Report a problem](https://github.com/ionepal/nepali-date/issues)
+
+Need a calendar to click? See the ready-made pickers: [WinForms](https://www.nuget.org/packages/IoNepal.NepaliDate.WinForms), [WPF](https://www.nuget.org/packages/IoNepal.NepaliDate.Wpf), [Blazor](https://www.nuget.org/packages/IoNepal.NepaliDate.Blazor), [MAUI](https://www.nuget.org/packages/IoNepal.NepaliDate.Maui).
+
+Using this in your bank or app? Tell us: info@ionepal.com
 
 Official Bikram Sambat (Nepali) date library for .NET, by **Jyotis Patro**
 ([ionepal.com](https://ionepal.com/for-banks)). No dependencies. Works with **.NET Framework 4.6.2 to 4.8.1**

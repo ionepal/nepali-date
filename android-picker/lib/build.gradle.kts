@@ -15,7 +15,7 @@ plugins {
 }
 
 group = "com.ionepal"
-version = "1.0.0"
+version = "1.0.1"
 
 android {
     namespace = "com.ionepal.nepalidatepicker"
@@ -95,18 +95,18 @@ publishing {
         register<MavenPublication>("release") {
             groupId = "com.ionepal"
             artifactId = "nepali-date-picker"
-            version = "1.0.0"
+            version = "1.0.1"
             afterEvaluate {
                 from(components["release"])
             }
             pom {
                 name.set("ionepal Nepali Date Picker for Android")
                 description.set(
-                    "Bikram Sambat (Nepali) date pickers for Android by Jyotis Patro: a classic View, dialog and " +
-                        "input field, and Jetpack Compose pickers. English, Nepali and Hindi. Every date follows " +
-                        "Surya-Dhruva 1.0."
+                    "Nepali date picker (Bikram Sambat calendar) for Android: classic View, dialog and input field, and " +
+                        "Jetpack Compose. Single date or range, AD dates, English, Nepali and Hindi. By Jyotis Patro " +
+                        "(ionepal.com)."
                 )
-                url.set("https://ionepal.com/for-banks")
+                url.set("https://ionepal.com/nepali-date-picker")
                 licenses {
                     license {
                         name.set("ionepal Nepali Date Licence")

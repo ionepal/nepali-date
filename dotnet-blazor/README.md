@@ -1,5 +1,21 @@
 <!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
-# IoNepal.NepaliDate.Blazor
+# Nepali date picker for Blazor
+
+[![Nepali date picker for Blazor: Bikram Sambat calendar with Nepali digits, and a dark date range with AD dates](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/picker-blazor.png)](https://ionepal.com/nepali-date-picker)
+
+```sh
+dotnet add package IoNepal.NepaliDate.Blazor
+```
+
+```razor
+<NepaliDatePicker @bind-Value="birthDate" Language="en" ShowAdDates="true" />
+
+@code { NepaliDate? birthDate; }
+```
+
+**[Try it live](https://ionepal.com/nepali-date-picker)** · [All languages and pickers](https://github.com/ionepal/nepali-date) · [Report a problem](https://github.com/ionepal/nepali-date/issues)
+
+Using this in your bank or app? Tell us: info@ionepal.com
 
 Official Bikram Sambat (Nepali) date pickers for Blazor, by **Jyotis Patro** ([ionepal.com](https://ionepal.com/for-banks)).
 Built on [IoNepal.NepaliDate](https://www.nuget.org/packages/IoNepal.NepaliDate), with the same features, settings and

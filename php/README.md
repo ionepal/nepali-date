@@ -1,4 +1,18 @@
-# ionepal/nepali-date
+# Nepali date for PHP: BS to AD converter and calendar
+
+[![Nepali date for PHP: BS to AD conversion, code and results](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/code-php.png)](https://ionepal.com/nepali-date-picker)
+
+```sh
+composer require ionepal/nepali-date
+```
+
+[![Nepali date functions: BS to AD converter, Nepal fiscal year, age between dates, monthly due dates, three languages and year calendar](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/functions.png)](https://ionepal.com/nepali-date-picker)
+
+**[Try it live](https://ionepal.com/nepali-date-picker)** · [All languages and pickers](https://github.com/ionepal/nepali-date) · [Report a problem](https://github.com/ionepal/nepali-date/issues)
+
+Need a calendar to click? See the ready-made pickers: [a web picker for your PHP pages](https://www.npmjs.com/package/@ionepal/nepali-date-picker).
+
+Using this in your bank or app? Tell us: info@ionepal.com
 
 Official Bikram Sambat (Nepali) date library for PHP, by **Jyotis Patro**
 ([ionepal.com](https://ionepal.com/for-banks)). PHP 8.1+, no dependencies, no extensions beyond the PHP core.

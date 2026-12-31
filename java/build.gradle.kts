@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "com.ionepal"
-version = "1.0.0"
+version = "1.0.1"
 
 repositories {
     mavenCentral()
@@ -63,11 +63,11 @@ publishing {
             pom {
                 name.set("ionepal Nepali Date")
                 description.set(
-                    "Official Bikram Sambat (Nepali) date library by Jyotis Patro: BS 1000-5001, every date " +
-                        "following Surya-Dhruva 1.0. Date arithmetic, fiscal year, formatting in English, Nepali " +
-                        "and Hindi."
+                    "Nepali date converter (BS to AD, AD to BS) and Nepali calendar library for Java, Kotlin and " +
+                        "Android: Bikram Sambat 1000-5001, date arithmetic, Nepal fiscal year, month grids, formatting " +
+                        "in English, Nepali and Hindi. By Jyotis Patro (ionepal.com)."
                 )
-                url.set("https://ionepal.com/for-banks")
+                url.set("https://ionepal.com/nepali-date-picker")
                 licenses {
                     license {
                         name.set("ionepal Nepali Date Licence")

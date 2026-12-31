@@ -1,4 +1,18 @@
-# ionepal Nepali Date for Java and Kotlin
+# Nepali date for Java, Kotlin and Android: BS to AD converter and calendar
+
+[![Nepali date for Java: BS to AD conversion, code and results](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/code-java.png)](https://ionepal.com/nepali-date-picker)
+
+```kotlin
+implementation("com.ionepal:nepali-date:1.0.1")
+```
+
+[![Nepali date functions: BS to AD converter, Nepal fiscal year, age between dates, monthly due dates, three languages and year calendar](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/functions.png)](https://ionepal.com/nepali-date-picker)
+
+**[Try it live](https://ionepal.com/nepali-date-picker)** · [All languages and pickers](https://github.com/ionepal/nepali-date) · [Report a problem](https://github.com/ionepal/nepali-date/issues)
+
+Need a calendar to click? See the ready-made pickers: [Android Views and Jetpack Compose](https://github.com/ionepal/nepali-date/tree/main/android-picker).
+
+Using this in your bank or app? Tell us: info@ionepal.com
 
 Official Bikram Sambat (Nepali) date library for Android Studio, Kotlin and any JVM, by **Jyotis Patro**
 ([ionepal.com](https://ionepal.com/for-banks)). Java 8 bytecode, no dependencies, works on every Android version.
@@ -9,11 +23,11 @@ Gradle (Kotlin DSL):
 
 ```kotlin
 dependencies {
-    implementation("com.ionepal:nepali-date:1.0.0")
+    implementation("com.ionepal:nepali-date:1.0.1")
 }
 ```
 
-Gradle (Groovy): `implementation 'com.ionepal:nepali-date:1.0.0'`
+Gradle (Groovy): `implementation 'com.ionepal:nepali-date:1.0.1'`
 
 Maven:
 
@@ -21,7 +35,7 @@ Maven:
 <dependency>
   <groupId>com.ionepal</groupId>
   <artifactId>nepali-date</artifactId>
-  <version>1.0.0</version>
+  <version>1.0.1</version>
 </dependency>
 ```
 

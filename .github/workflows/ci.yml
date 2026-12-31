@@ -64,10 +64,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
-        with: { dotnet-version: "8.0.x" }
+        with: { dotnet-version: "8.0.x\n10.0.x" }
       - run: dotnet build IoNepal.NepaliDate.sln -c Release
         working-directory: dotnet
       - run: dotnet tests/ConformanceTests/bin/Release/net8.0/ConformanceTests.dll
+        working-directory: dotnet
+      - name: Test the net10.0 build on .NET 10
+        run: |
+          dotnet build tests/ConformanceTests -c Release -p:TestFx=net10.0 -o out-net10
+          dotnet out-net10/ConformanceTests.dll
         working-directory: dotnet
       - name: Test the netstandard2.1 build
         run: |
@@ -95,10 +100,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: |
+            8.0.x
+            10.0.x
       - run: dotnet build dotnet-desktop/IoNepal.NepaliDate.Desktop.sln -c Release
       - name: WinForms + WPF tests on .NET 8
         run: dotnet run --project dotnet-desktop/tests/PickerTests -c Release -f net8.0-windows --no-build
+      - name: WinForms + WPF tests on .NET 10
+        run: dotnet run --project dotnet-desktop/tests/PickerTests -c Release -f net10.0-windows --no-build
       - name: WinForms + WPF tests on .NET Framework 4.8
         run: dotnet run --project dotnet-desktop/tests/PickerTests -c Release -f net48 --no-build
       - run: |

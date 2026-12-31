@@ -1,4 +1,14 @@
-# ionepal Nepali Date Picker for iOS and macOS (SwiftUI + UIKit)
+# Nepali date picker for iOS and macOS (SwiftUI and UIKit)
+
+[![ionepal Nepali date pickers](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/overview.png)](https://ionepal.com/nepali-date-picker)
+
+*The ionepal pickers on web, Flutter, WPF and Blazor. This package follows the same design.*
+
+Swift Package: `https://github.com/ionepal/nepali-date`, product `IoNepalNepaliDatePicker`
+
+**[Try it live](https://ionepal.com/nepali-date-picker)** · [All languages and pickers](https://github.com/ionepal/nepali-date) · [Report a problem](https://github.com/ionepal/nepali-date/issues)
+
+Using this in your bank or app? Tell us: info@ionepal.com
 
 A ready-made Bikram Sambat (BS) date picker: an inline calendar, a compact field that opens the calendar, a
 sheet, and UIKit wrappers. Built on the `IoNepalNepaliDate` library of the same package. English, Nepali
@@ -12,13 +22,13 @@ standard built on the Surya Siddhanta. See https://ionepal.com/surya-dhruva.
 ## Install
 
 **Xcode:** File → Add Package Dependencies… → `https://github.com/ionepal/nepali-date` → "Up to Next Major
-Version" from `1.0.0` → add the **`IoNepalNepaliDatePicker`** library to your app target.
+Version" from `1.0.1` → add the **`IoNepalNepaliDatePicker`** library to your app target.
 
 **Package.swift:**
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/ionepal/nepali-date", from: "1.0.0"),
+    .package(url: "https://github.com/ionepal/nepali-date", from: "1.0.1"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [

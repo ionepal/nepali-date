@@ -1,5 +1,21 @@
 <!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
-# ionepal Nepali Date Picker for Flutter
+# Nepali date picker for Flutter
+
+[![Nepali date picker for Flutter: Bikram Sambat calendar with Nepali digits, and a dark date range with AD dates](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/picker-flutter.png)](https://ionepal.com/nepali-date-picker)
+
+```sh
+flutter pub add ionepal_nepali_date_picker
+```
+
+```dart
+final date = await showNepaliDatePicker(context: context, language: 'en');
+print(date?.format('d MMMM yyyy', 'ne'));   // १५ वैशाख २०८३
+print(date?.toAd());                         // (year: 2026, month: 4, day: 28)
+```
+
+**[Try it live](https://ionepal.com/nepali-date-picker)** · [All languages and pickers](https://github.com/ionepal/nepali-date) · [Report a problem](https://github.com/ionepal/nepali-date/issues)
+
+Using this in your bank or app? Tell us: info@ionepal.com
 
 Ready-made Bikram Sambat (BS, Nepali) date pickers for Flutter: an inline calendar, a date dialog, a range
 dialog and a form field, in English, Nepali and Hindi, with Devanagari or ASCII digits, fully themeable.
@@ -16,11 +32,6 @@ bundles no fonts (the system's Devanagari font is used). Note for Flutter **web*
 loads missing glyphs (such as Devanagari) from Google's font CDN at run time; for a fully offline web app,
 bundle a Devanagari font in your app and set it as `fontFamily` in the theme, or configure the engine's
 `fontFallbackBaseUrl` to point at your own server.
-
-## Screenshots
-
-_Screenshots will be added here: the inline picker in Nepali, English with AD dates, the range picker, the
-dark theme, and the date dialog._
 
 ## Install
 

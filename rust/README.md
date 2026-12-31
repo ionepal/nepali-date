@@ -1,4 +1,18 @@
-# ionepal Nepali Date for Rust
+# Nepali date for Rust: BS to AD converter and calendar
+
+[![Nepali date for Rust: BS to AD conversion, code and results](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/code-rust.png)](https://ionepal.com/nepali-date-picker)
+
+```sh
+cargo add ionepal-nepali-date
+```
+
+[![Nepali date functions: BS to AD converter, Nepal fiscal year, age between dates, monthly due dates, three languages and year calendar](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/functions.png)](https://ionepal.com/nepali-date-picker)
+
+**[Try it live](https://ionepal.com/nepali-date-picker)** · [All languages and pickers](https://github.com/ionepal/nepali-date) · [Report a problem](https://github.com/ionepal/nepali-date/issues)
+
+Need a calendar to click? See the ready-made pickers: [all platforms](https://github.com/ionepal/nepali-date).
+
+Using this in your bank or app? Tell us: info@ionepal.com
 
 Bikram Sambat (BS, Nepali) dates for Rust: conversion to and from AD, date arithmetic, the Nepal fiscal
 year, month grids for calendar screens, and formatting in English, Nepali and Hindi. No dependencies, no

@@ -1,4 +1,16 @@
-# ionepal Nepali Date Picker for Android
+# Nepali date picker for Android (Views and Jetpack Compose)
+
+[![ionepal Nepali date pickers](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/overview.png)](https://ionepal.com/nepali-date-picker)
+
+*The ionepal pickers on web, Flutter, WPF and Blazor. This package follows the same design.*
+
+```kotlin
+implementation("com.ionepal:nepali-date-picker:1.0.1")
+```
+
+**[Try it live](https://ionepal.com/nepali-date-picker)** · [All languages and pickers](https://github.com/ionepal/nepali-date) · [Report a problem](https://github.com/ionepal/nepali-date/issues)
+
+Using this in your bank or app? Tell us: info@ionepal.com
 
 Bikram Sambat (Nepali) date pickers for Android by **Jyotis Patro** ([ionepal.com](https://ionepal.com/for-banks)):
 classic Views (an inline calendar, a dialog and an input field, usable from Kotlin and Java) and Jetpack Compose
@@ -15,11 +27,11 @@ minSdk 21, no network access, no bundled fonts (Android's system fonts include D
 
 ```kotlin
 dependencies {
-    implementation("com.ionepal:nepali-date-picker:1.0.0")   // brings com.ionepal:nepali-date:1.0.0 with it
+    implementation("com.ionepal:nepali-date-picker:1.0.1")   // brings com.ionepal:nepali-date:1.0.1 with it
 }
 ```
 
-Groovy: `implementation 'com.ionepal:nepali-date-picker:1.0.0'`. The artifact is on Maven Central
+Groovy: `implementation 'com.ionepal:nepali-date-picker:1.0.1'`. The artifact is on Maven Central
 (`mavenCentral()` in `settings.gradle`). It uses AndroidX (`androidx.core`, `androidx.customview`) and Compose
 (`ui`, `foundation`, `material3`); it does not need AppCompat or the Material Components library.
 
@@ -220,7 +232,7 @@ resources of the chosen language, the picker uses its built-in copy of the same 
 ## Building and testing (this folder)
 
 The project builds the core library from `../java` as a Gradle composite build (see `settings.gradle.kts`); the
-published POM names `com.ionepal:nepali-date:1.0.0`. With `-Pionepal.useLocalCore=false` it uses Maven Central.
+published POM names `com.ionepal:nepali-date:1.0.1`. With `-Pionepal.useLocalCore=false` it uses Maven Central.
 CI (Gradle 8.10.2, JDK 17, Android SDK 35; workflow in `.github/workflows/android-picker.yml` at the repository root):
 
 ```sh

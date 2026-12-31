@@ -1,5 +1,19 @@
 <!-- ionepal Nepali Date — free to use; modified copies may not be published (see LICENSE). -->
-# ionepal Nepali Date for Dart and Flutter
+# Nepali date for Dart and Flutter: BS to AD converter and calendar
+
+[![Nepali date for Dart: BS to AD conversion, code and results](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/code-dart.png)](https://ionepal.com/nepali-date-picker)
+
+```sh
+dart pub add ionepal_nepali_date
+```
+
+[![Nepali date functions: BS to AD converter, Nepal fiscal year, age between dates, monthly due dates, three languages and year calendar](https://raw.githubusercontent.com/ionepal/nepali-date/main/assets/functions.png)](https://ionepal.com/nepali-date-picker)
+
+**[Try it live](https://ionepal.com/nepali-date-picker)** · [All languages and pickers](https://github.com/ionepal/nepali-date) · [Report a problem](https://github.com/ionepal/nepali-date/issues)
+
+Need a calendar to click? See the ready-made pickers: [Flutter](https://pub.dev/packages/ionepal_nepali_date_picker).
+
+Using this in your bank or app? Tell us: info@ionepal.com
 
 Bikram Sambat (BS, Nepali) dates for Dart and Flutter: AD ⇄ BS conversion, date arithmetic, Nepal fiscal
 year, month grids for calendar screens, and formatting in English, Nepali and Hindi. Pure Dart with no
