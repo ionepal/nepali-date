@@ -174,7 +174,8 @@ jobs:
         with:
           channel: stable
       # Test against this commit's Dart package, not the copy on pub.dev (the override file is not published).
-      - run: printf 'dependency_overrides:\n  ionepal_nepali_date:\n    path: ../dart\n' > pubspec_overrides.yaml
+      - run: |
+          printf 'dependency_overrides:\n  ionepal_nepali_date:\n    path: ../dart\n' > pubspec_overrides.yaml
         working-directory: flutter-picker
       - run: flutter pub get
         working-directory: flutter-picker
